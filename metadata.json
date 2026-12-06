@@ -1,0 +1,6 @@
+{
+  "name": "Eczedermate Herbal Skin Care",
+  "description": "Official storefront and clinical care guide for Eczedermate Skin Ointment and Dorma-PF Herbal Capsules by Dr. Mohammad Ajmal Khan, Bahawalnagar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
