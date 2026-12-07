@@ -42,8 +42,8 @@ export function HeroSection({
 
   const currentBanner = HERO_BANNERS[slideIndex];
   const isHerbalRealPhoto =
-    currentBanner.targetProduct === 'ointment' ||
-    currentBanner.targetProduct === 'capsule';
+    currentBanner.id === 'banner-ointment' ||
+    currentBanner.id === 'banner-capsule';
 
   const handlePrev = () => {
     setSlideIndex((prev) => (prev - 1 + HERO_BANNERS.length) % HERO_BANNERS.length);
@@ -169,7 +169,7 @@ export function HeroSection({
                 </div>
               </div>
 
-              {/* Right Column: Real Product Photo (Herbal) / Studio Photo (Salt & Pine-Nuts) */}
+              {/* Right Column: Real Medicine Packaging / Clinical Studio Photo */}
               <div className="lg:col-span-6">
                 <div className="relative h-full min-h-[280px] overflow-hidden rounded-2xl border border-[#C7DCF2] bg-white shadow-sm sm:min-h-[360px]">
                   <ResilientImage

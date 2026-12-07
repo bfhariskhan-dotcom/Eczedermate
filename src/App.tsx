@@ -16,8 +16,6 @@ function parseProductFromHash(): ProductKey | null {
   const hash = window.location.hash;
   if (hash === '#product/ointment') return 'ointment';
   if (hash === '#product/capsule') return 'capsule';
-  if (hash === '#product/salt') return 'salt';
-  if (hash === '#product/pinenuts') return 'pinenuts';
   return null;
 }
 

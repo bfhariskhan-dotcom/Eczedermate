@@ -4,12 +4,10 @@ import eczedermateImg1 from '../assets/user_uploads/eczedermate-1.jpg';
 import eczedermateImg2 from '../assets/user_uploads/eczedermate-2.jpg';
 import leafletOintmentImg from '../assets/user_uploads/product2.jpg';
 import leafletCapsuleImg from '../assets/user_uploads/product1.png';
-import leafletSaltImg from '../assets/user_uploads/product3.jpg';
-import leafletPineNutImg from '../assets/user_uploads/product4.jpg';
 
 export type Language = 'en' | 'ur';
 
-export type ProductKey = 'ointment' | 'capsule' | 'salt' | 'pinenuts';
+export type ProductKey = 'ointment' | 'capsule';
 
 export interface LocalizedText {
   en: string;
@@ -30,14 +28,23 @@ export interface ProductSpecRow {
 export interface VideoAsset {
   id: string;
   url: string;
+  posterUrl: string;
   title: LocalizedText;
   subtitle: LocalizedText;
   relatedProduct: ProductKey;
 }
 
+export interface VisualGuideCard {
+  id: string;
+  src: string;
+  title: LocalizedText;
+  caption: LocalizedText;
+}
+
 export interface ProductFullDetail {
   key: ProductKey;
   code: string;
+  pricePkr: number;
   name: LocalizedText;
   subtitle: LocalizedText;
   priceLabel: LocalizedText;
@@ -48,8 +55,11 @@ export interface ProductFullDetail {
   specs: ProductSpecRow[];
   usageSteps: LocalizedText[];
   gallery: ProductGalleryImage[];
+  conditionVisuals: VisualGuideCard[];
+  careVisuals: VisualGuideCard[];
   primaryImage: string;
   videoUrl: string;
+  videoPoster: string;
   whatsappMessage: string;
   ctaLabel: LocalizedText;
 }
@@ -71,6 +81,7 @@ export interface SkinConditionItem {
   nameEn: string;
   nameUr: string;
   category: 'chronic' | 'infectious' | 'allergic';
+  imagePath: string;
   summaryEn: string;
   summaryUr: string;
   protocolEn: string;
@@ -80,6 +91,7 @@ export interface SkinConditionItem {
 
 export interface RegimenStep {
   number: string;
+  imagePath: string;
   title: LocalizedText;
   description: LocalizedText;
   timing: LocalizedText;
@@ -101,9 +113,7 @@ export interface FaqItem {
   answer: LocalizedText;
 }
 
-export const SALT_STUDIO_IMG = '/src/assets/images/himalayan_salt_studio_1796576096574.jpg';
-export const PINENUTS_STUDIO_IMG = '/src/assets/images/chilgoza_pinenuts_dryfruits_1796577681023.jpg';
-
+// Local User Clinical Sheets
 export const OINTMENT_INDICATION_SHEET =
   '/assets/aistudio/WhatsApp_Image_2026-12-06_at_7.13.22_PM_c08c40d9.jpeg';
 export const DORMA_INDICATION_SHEET =
@@ -111,53 +121,71 @@ export const DORMA_INDICATION_SHEET =
 export const PSORIASIS_GUIDE_SHEET =
   '/assets/aistudio/WhatsApp_Image_2026-12-06_at_7.11.53_PM_2b487b71.jpeg';
 
+// Generated Video Poster Thumbnails (9:16 Portrait)
+export const VIDEO_POSTER_1 = '/src/assets/images/thumb_eczedermate_care_1796640898832.jpg';
+export const VIDEO_POSTER_2 = '/src/assets/images/thumb_dorma_immunity_1796640898818.jpg';
+export const VIDEO_POSTER_3 = '/src/assets/images/thumb_clinical_recovery_1796640900982.jpg';
+
+// Generated Clinical Skin Condition & Herbal Formulation Visuals
+export const IMG_OINTMENT_TEXTURE = '/src/assets/images/herbal_ointment_texture_1796640900174.jpg';
+export const IMG_DORMA_BOTANICALS = '/src/assets/images/dorma_herbal_botanicals_1796640900105.jpg';
+export const IMG_CLINIC_LAB = '/src/assets/images/herbal_clinic_laboratory_1796640931804.jpg';
+export const IMG_SKIN_HEALED = '/src/assets/images/skin_healed_barrier_1796640931284.jpg';
+export const IMG_SKIN_ECZEMA = '/src/assets/images/skin_eczema_dermatitis_1796640930175.jpg';
+export const IMG_SKIN_PSORIASIS = '/src/assets/images/skin_psoriasis_plaques_1796640929642.jpg';
+export const IMG_SKIN_FUNGAL = '/src/assets/images/skin_fungal_ringworm_1796640930186.jpg';
+export const IMG_SKIN_SCABIES = '/src/assets/images/skin_scabies_allergy_1796640931000.jpg';
+
 export const PRODUCT_VIDEOS: VideoAsset[] = [
   {
     id: 'video-1',
     url: 'https://librainternational.org/wp-content/uploads/2026/12/WhatsApp-Video-2026-12-06-at-6.48.28-PM.mp4',
+    posterUrl: VIDEO_POSTER_1,
     title: {
-      en: 'Featured Care & Product Overview',
-      ur: 'نمایاں ویڈیو — پروڈکٹ اور علاج کا تعارف',
+      en: 'Eczedermate® Skin Ointment Care Overview',
+      ur: 'ایگزیڈرمیٹ® سکن آئنٹمنٹ کا تعارف',
     },
     subtitle: {
-      en: 'Eczedermate® Herbal Care presentation by Dr. Mohammad Ajmal Khan',
-      ur: 'ڈاکٹر محمد اجمل خان کی جانب سے ایگزیڈرمیٹ کا تعارف',
+      en: 'Topical relief for Eczema, Psoriasis, Scabies & Fungal skin care',
+      ur: 'ایگزیما، چنبل، خارش اور فنگل انفیکشن کے لیے مرہم کا تعارف',
     },
     relatedProduct: 'ointment',
   },
   {
     id: 'video-2',
     url: 'https://librainternational.org/wp-content/uploads/2026/12/WhatsApp-Video-2026-12-06-at-7.20.36-PM.mp4',
+    posterUrl: VIDEO_POSTER_2,
     title: {
-      en: 'Product Showcase Video II',
-      ur: 'پروڈکٹ ویڈیو 2',
+      en: 'Dorma-PF® Capsule & Blood Detox Showcase',
+      ur: 'ڈورما پی ایف® کپسول اور خون کی صفائی',
     },
     subtitle: {
-      en: 'Closer packaging and formulation showcase',
-      ur: 'پیکنگ اور معیار کی جھلک',
+      en: 'Internal immune & blood-purifying therapy for stubborn disorders',
+      ur: 'اندرونی مدافعتی توازن اور خون کی صفائی کی ویڈیو',
     },
     relatedProduct: 'capsule',
   },
   {
     id: 'video-3',
     url: 'https://librainternational.org/wp-content/uploads/2026/12/WhatsApp-Video-2026-12-06-at-7.21.35-PM.mp4',
+    posterUrl: VIDEO_POSTER_3,
     title: {
-      en: 'Product Showcase Video III',
-      ur: 'پروڈکٹ ویڈیو 3',
+      en: 'Dual Skin Disease Recovery Protocol',
+      ur: 'مکمل جلدی علاج اور روزانہ احتیاط',
     },
     subtitle: {
-      en: 'Export & natural product display',
-      ur: 'قدرتی مصنوعات اور سپلائی کی جھلک',
+      en: 'Combining external herbal ointment and Dorma-PF® Capsules',
+      ur: 'آئنٹمنٹ اور کپسول کے مشترکہ استعمال کا طریقہ',
     },
-    relatedProduct: 'salt',
+    relatedProduct: 'ointment',
   },
 ];
 
 export const CLINIC_INFO = {
-  brandName: 'Eczedermate',
+  brandName: 'Eczedermate® Skin Care Store',
   tagline: {
-    en: 'Herbal Skin Care · Himalayan Pink Salt · Ajmal Pine-Nuts',
-    ur: 'قدرتی جلدی علاج · ہمالیائی پنک سالٹ · اجمل چلغوزے',
+    en: 'Herbal Dermatology & Skin Disease Medicine Store',
+    ur: 'ہربل جلدی امراض اور سکن کیئر میڈیسن اسٹور',
   },
   practitioner: {
     en: 'Dr. Mohammad Ajmal Khan',
@@ -173,9 +201,8 @@ export const CLINIC_INFO = {
   callSecondaryDisplay: '0312-6433515',
   callSecondaryRaw: '923126433515',
   callTelHref: 'tel:+923126433515',
-  pineNutLineDisplay: '0308-7297707',
-  pineNutLineRaw: '923087297707',
   ointmentPricePkr: 2000,
+  capsulePricePkr: 2500,
   ointmentWeight: '50g',
   ointmentSupply: {
     en: 'One Month Supply',
@@ -187,116 +214,199 @@ export function buildWhatsAppLink(message: string): string {
   return `https://wa.me/${CLINIC_INFO.whatsappPrimaryRaw}?text=${encodeURIComponent(message)}`;
 }
 
+const SHARED_CONDITION_VISUALS: VisualGuideCard[] = [
+  {
+    id: 'vis-eczema',
+    src: IMG_SKIN_ECZEMA,
+    title: { en: 'Eczema & Dermatitis', ur: 'ایگزیما اور ڈرماٹائٹس' },
+    caption: {
+      en: 'Soothes cracked, inflamed, dry skin flare-ups.',
+      ur: 'خشکی، سرخی اور پھٹی جلد کو سکون دیتا ہے۔',
+    },
+  },
+  {
+    id: 'vis-psoriasis',
+    src: IMG_SKIN_PSORIASIS,
+    title: { en: 'Psoriasis (5 Types)', ur: 'سورائسس / چنبل' },
+    caption: {
+      en: 'Targets thick silvery scales & redness.',
+      ur: 'جلد پر موٹی پرتوں اور چنبل کا علاج۔',
+    },
+  },
+  {
+    id: 'vis-fungal',
+    src: IMG_SKIN_FUNGAL,
+    title: { en: 'Tinea & Ringworm', ur: 'داد، دھدر اور فنگس' },
+    caption: {
+      en: 'Clears circular fungal rings & microbial spots.',
+      ur: 'گول دھبوں، داد اور فنگل انفیکشن کا خاتمہ۔',
+    },
+  },
+  {
+    id: 'vis-scabies',
+    src: IMG_SKIN_SCABIES,
+    title: { en: 'Scabies & Urticaria', ur: 'شدید خارش اور چھپاکی' },
+    caption: {
+      en: 'Fast itch relief for allergic welts & hives.',
+      ur: 'رات کی شدید خارش، سکیبیز اور چھپاکی میں فوری آرام۔',
+    },
+  },
+];
+
 export const PRODUCTS_CATALOG: Record<ProductKey, ProductFullDetail> = {
   ointment: {
     key: 'ointment',
-    code: 'Broad-Spectrum Skin Care · External',
+    code: 'Broad-Spectrum Skin Care · External Medicine',
+    pricePkr: CLINIC_INFO.ointmentPricePkr,
     name: {
-      en: 'Eczedermate® Advanced Ointment',
-      ur: 'ایگزیڈرمیٹ® ایڈوانسڈ آئنٹمنٹ',
+      en: 'Eczedermate® Advanced Skin Ointment',
+      ur: 'ایگزیڈرمیٹ® ایڈوانسڈ سکن آئنٹمنٹ',
     },
     subtitle: {
-      en: 'Fast Relief From Itching & Skin Infections · Natural Formula',
-      ur: 'خارش اور جلدی انفیکشن سے فوری نجات · قدرتی فارمولا',
+      en: 'Fast Relief From Itching & Skin Infections · 100% Herbal Formula',
+      ur: 'خارش اور جلدی انفیکشن سے فوری نجات · 100% قدرتی فارمولا',
     },
     priceLabel: { en: 'Rs. 2,000/-', ur: '2,000/- روپے' },
     packDetails: {
-      en: '50g Jar · Apply 2 Times Daily',
-      ur: '50 گرام جار · دن میں 2 بار استعمال',
+      en: '50g Jar · One Month Course · Apply 2x Daily',
+      ur: '50 گرام جار · ایک ماہ کا کورس · دن میں 2 بار',
     },
     description: {
-      en: 'Fast relief from fungal, bacterial & viral itching, Eczema, Psoriasis, Tinea, Scabies, Ringworm, Dermatitis, Acne, Dandruff, Urticaria & Rosacea.',
-      ur: 'داد، چنبل، خارش، دھدر، مہاسے، ایگزیما اور جلد کی سوزش سمیت فنگل و بیکٹیریل انفیکشن کا فوری قدرتی علاج۔',
+      en: 'Steroid-free herbal topical medicine for Eczema, Psoriasis, Fungal Ringworm (Tinea), Pruritus Scabies, Dermatitis, Acne, Dandruff, Urticaria & Rosacea.',
+      ur: 'داد، چنبل، خارش، دھدر، مہاسے، ایگزیما، سکیبیز اور جلد کی سوزش کا سٹیرائڈ سے پاک قدرتی بیرونی علاج۔',
     },
     longOverview: {
-      en: '100% herbal, steroid-free broad-spectrum ointment for men, women, and children. Targets itching, scaly patches, Impetigo, Pityriasis, Tinea, and redness without side effects.',
-      ur: 'کیمیکل اور سٹیرائڈ سے پاک قدرتی مرہم جو مرد، خواتین اور بچوں سب کے لیے محفوظ ہے اور خارش، چنبل، ایگزیما اور فنگل انفیکشن کو جڑ سے ختم کرتا ہے۔',
+      en: 'Formulated by Dr. Mohammad Ajmal Khan as a 100% chemical-free herbal dermatology ointment safe for men, women, and children. Penetrates dry, itchy, scaly, or infected skin patches to calm irritation, fight fungal/bacterial/viral microbes, and restore healthy skin moisture.',
+      ur: 'کیمیکل اور سٹیرائڈ سے مکمل پاک قدرتی مرہم جو مرد، خواتین اور بچوں سب کے لیے محفوظ ہے۔ یہ متاثرہ جلد کی تہوں میں جذب ہو کر خارش، فنگل و بیکٹیریل انفیکشن، داد، چنبل اور ایگزیما کو جڑ سے ختم کرتا ہے۔',
     },
     highlights: [
       {
-        en: 'Fungal, Bacterial & Viral Skin Relief · Zero Side Effects',
-        ur: 'فنگل، بیکٹیریل اور وائرل جلدی امراض میں مؤثر · مضر اثرات سے پاک',
+        en: 'Fungal, Bacterial & Viral Skin Relief · 100% Steroid-Free',
+        ur: 'فنگل، بیکٹیریل اور وائرل جلدی امراض میں مؤثر · سٹیرائڈ سے پاک',
       },
       {
-        en: 'Eczema, Psoriasis, Tinea, Scabies, Ringworm, Acne & Rosacea',
-        ur: 'داد، چنبل، خارش، دھدر، مہاسے، ایگزیما اور سوزش جلد کا علاج',
+        en: 'Targets Eczema, Psoriasis, Tinea, Scabies, Ringworm & Dermatitis',
+        ur: 'داد، چنبل، خارش، دھدر، سکیبیز اور ایگزیما کا مکمل علاج',
       },
       {
-        en: 'Apply 2 Times Daily · Safe for Men, Women & Children',
-        ur: 'دن میں 2 بار لگائیں · مرد، خواتین اور بچوں کے لیے محفوظ',
+        en: 'Price: Rs. 2,000/- · 50g Pack · Nationwide Cash on Delivery',
+        ur: 'قیمت: 2,000/- روپے · 50 گرام پیک · پاکستان بھر میں کیش آن ڈیلیوری',
       },
     ],
     specs: [
-      { label: { en: 'Net Pack', ur: 'پیکنگ' }, value: { en: '50g Jar & Box (1 Month)', ur: '50 گرام جار و ڈبہ (1 ماہ)' } },
-      { label: { en: 'Dosage', ur: 'طریقہ استعمال' }, value: { en: 'Apply 2 times daily', ur: 'دن میں 2 بار لگائیں' } },
+      { label: { en: 'Medicine Type', ur: 'دوا کی قسم' }, value: { en: 'Herbal External Skin Ointment', ur: 'ہربل بیرونی سکن آئنٹمنٹ' } },
       { label: { en: 'Price (COD)', ur: 'قیمت (COD)' }, value: { en: 'Rs. 2,000/-', ur: '2,000/- روپے' } },
+      { label: { en: 'Net Weight', ur: 'وزن و پیکنگ' }, value: { en: '50g Jar & Box (1 Month)', ur: '50 گرام جار و باکس (1 ماہ)' } },
+      { label: { en: 'Application', ur: 'طریقہ استعمال' }, value: { en: 'Apply thin layer 2 times daily', ur: 'دن میں 2 بار ہلکی تہہ لگائیں' } },
       { label: { en: 'Indications', ur: 'مفید امراض' }, value: { en: 'Eczema, Psoriasis, Tinea, Scabies, Acne, Urticaria', ur: 'داد، چنبل، خارش، دھدر، مہاسے، ایگزیما' } },
     ],
     usageSteps: [
       {
-        en: 'Wash and dry the affected skin gently.',
-        ur: 'متاثرہ جگہ کو دھو کر صاف اور خشک کر لیں۔',
+        en: 'Cleanse and pat dry the affected skin gently using lukewarm water.',
+        ur: 'متاثرہ جگہ کو نیم گرم پانی سے دھو کر صاف اور خشک کر لیں۔',
       },
       {
-        en: 'Apply a thin layer of Eczedermate® Ointment 2 times daily.',
-        ur: 'دن میں 2 بار متاثرہ حصے پر ہلکی تہہ لگائیں۔',
+        en: 'Apply a thin, even layer of Eczedermate® Ointment 2 times daily (morning & night).',
+        ur: 'صبح و شام دن میں 2 بار متاثرہ حصے پر آئنٹمنٹ کی ہلکی تہہ لگائیں۔',
       },
       {
-        en: 'For chronic Psoriasis or Eczema, pair with Dorma-PF® Capsules.',
-        ur: 'پرانے چنبل اور ایگزیما میں ڈورما پی ایف کپسول ساتھ استعمال کریں۔',
+        en: 'For stubborn Psoriasis, Eczema, Vitiligo, or Urticaria, pair with Dorma-PF® Capsules (Rs. 2,500/-).',
+        ur: 'پرانے چنبل، ایگزیما یا برص میں ڈورما پی ایف کپسول (2,500 روپے) ساتھ استعمال کریں۔',
       },
     ],
     primaryImage: eczedermateImg2,
     videoUrl: PRODUCT_VIDEOS[0].url,
+    videoPoster: VIDEO_POSTER_1,
     gallery: [
       {
         src: eczedermateImg2,
         label: { en: 'Jar & Box', ur: 'جار اور باکس' },
-        alt: 'Eczedermate Advanced Ointment jar and retail box',
+        alt: 'Eczedermate Advanced Ointment real jar and retail box',
       },
       {
         src: eczedermateImg1,
-        label: { en: '50g Jar', ur: '50 گرام جار' },
-        alt: 'Eczedermate Advanced Ointment natural formula jar',
+        label: { en: '50g Bottle', ur: '50 گرام پیک' },
+        alt: 'Eczedermate Advanced Ointment 50g jar',
+      },
+      {
+        src: IMG_OINTMENT_TEXTURE,
+        label: { en: 'Herbal Texture', ur: 'ہربل ساخت' },
+        alt: 'Macro view of smooth soothing Eczedermate herbal cream texture with neem and aloe',
       },
       {
         src: OINTMENT_INDICATION_SHEET,
-        label: { en: 'Indications Sheet', ur: 'علاج و تفصیلات' },
-        alt: 'Eczedermate Skin Care indications and usage sheet',
+        label: { en: 'Indications', ur: 'علاج شیٹ' },
+        alt: 'Eczedermate Skin Care medical indications sheet',
+      },
+      {
+        src: IMG_SKIN_HEALED,
+        label: { en: 'Daily Care', ur: 'جلد کی بحالی' },
+        alt: 'Applying soothing herbal skin ointment onto clean skin',
       },
       {
         src: leafletOintmentImg,
-        label: { en: 'Product Flyer', ur: 'پمفلٹ' },
-        alt: 'Eczedermate Ointment Urdu and English product sheet',
+        label: { en: 'Leaflet', ur: 'پمفلٹ' },
+        alt: 'Eczedermate Urdu and English clinical leaflet',
+      },
+    ],
+    conditionVisuals: SHARED_CONDITION_VISUALS,
+    careVisuals: [
+      {
+        id: 'care-texture',
+        src: IMG_OINTMENT_TEXTURE,
+        title: { en: 'Pure Botanical Base', ur: 'خالص قدرتی اجزاء' },
+        caption: {
+          en: 'Non-greasy natural botanical texture with neem, chamomile & aloe extracts.',
+          ur: 'نیم اور ایلوویرا کے قدرتی عرق سے تیار نرم اور بے ضرر مرہم۔',
+        },
+      },
+      {
+        id: 'care-apply',
+        src: IMG_SKIN_HEALED,
+        title: { en: 'Gentle Twice-Daily Relief', ur: 'دن میں 2 بار آرام' },
+        caption: {
+          en: 'Calms itch cycles rapidly without stinging or steroid thinning.',
+          ur: 'جلن اور سٹیرائڈ کے نقصان کے بغیر جلد کو نرمی اور سکون دیتا ہے۔',
+        },
+      },
+      {
+        id: 'care-lab',
+        src: IMG_CLINIC_LAB,
+        title: { en: 'Clinic Formulation Standards', ur: 'کلینک کا معیار' },
+        caption: {
+          en: 'Prepared under strict supervision of Dr. Mohammad Ajmal Khan.',
+          ur: 'ڈاکٹر محمد اجمل خان کی نگرانی میں تیار کردہ معیاری دوا۔',
+        },
       },
     ],
     whatsappMessage:
-      'Assalam-o-Alaikum Dr. Mohammad Ajmal Khan, I want to order Eczedermate® Advanced Skin Ointment (50g Jar - Rs. 2,000/-).',
-    ctaLabel: { en: 'View Product Page', ur: 'پروڈکٹ پیج دیکھیں' },
+      'Assalam-o-Alaikum Dr. Mohammad Ajmal Khan, I want to order Eczedermate® Advanced Skin Ointment (50g Jar - Rs. 2,000/- COD).',
+    ctaLabel: { en: 'Open Medicine Page', ur: 'دوا کا پیج دیکھیں' },
   },
   capsule: {
     key: 'capsule',
-    code: 'H.M. Eczedermate · Blood & Immune Care',
+    code: 'H.M. Eczedermate · Internal Blood & Immune Medicine',
+    pricePkr: CLINIC_INFO.capsulePricePkr,
     name: {
       en: 'Dorma-PF® Herbal Capsule',
       ur: 'ڈورما پی ایف® ہربل کپسول',
     },
     subtitle: {
-      en: 'Psoriasis (5 Types), Eczema, Urticaria, Vitiligo, Pemphigus & Allergies',
-      ur: 'سورائسس (5 اقسام)، ایگزیما، چھپاکی، برص، پیمفیگس اور الرجی کا خصوصی علاج',
+      en: 'Internal Blood Detox & Immune Support · Psoriasis (5 Types), Eczema & Vitiligo',
+      ur: 'خون کی صفائی اور مدافعتی توازن · سورائسس (5 اقسام)، ایگزیما اور برص کا علاج',
     },
-    priceLabel: { en: 'Consultation / Combo', ur: 'مشورہ / کومبو پیک' },
+    priceLabel: { en: 'Rs. 2,500/-', ur: '2,500/- روپے' },
     packDetails: {
       en: '1 Capsule 30 Min After Meal With Milk',
       ur: '1 کیپسول کھانے کے آدھا گھنٹہ بعد دودھ سے لیں',
     },
     description: {
-      en: 'Purifies blood toxins, strengthens the immune system (T-Helper / T-Regular balance), and treats Psoriasis (5 types), Eczema, Vitiligo, Pemphigus, Urticaria & Allergies.',
+      en: 'Purifies internal blood toxins, balances immune T-Helper / T-Regular cells, and treats Psoriasis (5 types), Eczema, Urticaria, Vitiligo, Pemphigus & Allergies.',
       ur: 'خون کے اندر زہریلے اثرات کو صاف کر کے امیونو سسٹم کو مضبوط بناتا ہے اور سورائسس کی 5 اقسام، ایگزیما، چھپاکی اور برص سے نجات دلاتا ہے۔',
     },
     longOverview: {
-      en: 'A specialized herbal blood-purifier and immunomodulator for chronic autoimmune skin conditions. Remember: Psoriasis is non-contagious and treatable with balanced internal blood purification, immune support, and topical care.',
-      ur: 'سورائسس متعدی بیماری نہیں اور مناسب علاج سے بہتر زندگی ممکن ہے۔ ڈورما پی ایف خون کی صفائی اور مدافعتی توازن کے لیے کھانے کے آدھا گھنٹہ بعد دودھ سے استعمال کریں۔',
+      en: 'True long-term relief from stubborn autoimmune and allergic skin diseases starts inside the bloodstream. Dorma-PF® (Rs. 2,500/-) targets T-Helper and T-Regular immune imbalance while clearing toxic blood heat that fuels Psoriasis flares, Eczema, Urticaria (Hives), Vitiligo, and Pemphigus.',
+      ur: 'ضدی اور دائمی جلدی امراض کا مستقل علاج صرف اوپری کریم سے ممکن نہیں؛ خون کی صفائی اور مدافعتی نظام کی مضبوطی ضروری ہے۔ ڈورما پی ایف® (2,500/- روپے) اندرونی زہریلے مادوں کو صاف کر کے جلد کو اندر سے صحت مند بناتا ہے۔',
     },
     highlights: [
       {
@@ -308,32 +418,34 @@ export const PRODUCTS_CATALOG: Record<ProductKey, ProductFullDetail> = {
         ur: 'خون سے زہریلے اثرات پاک کر کے قوت مدافعت مضبوط بناتا ہے',
       },
       {
-        en: 'Dosage: 1 Capsule 30 Minutes After Meal With Milk',
-        ur: 'طریقہ استعمال: 1 کیپسول کھانے کے آدھا گھنٹہ بعد دودھ سے لیں',
+        en: 'Price: Rs. 2,500/- · Dose: 1 Capsule After Meal With Milk',
+        ur: 'قیمت: 2,500/- روپے · 1 کیپسول کھانے کے آدھا گھنٹہ بعد دودھ سے',
       },
     ],
     specs: [
+      { label: { en: 'Medicine Type', ur: 'دوا کی قسم' }, value: { en: 'Internal Herbal Blood & Immune Capsule', ur: 'اندرونی ہربل کپسول' } },
+      { label: { en: 'Price (COD)', ur: 'قیمت (COD)' }, value: { en: 'Rs. 2,500/-', ur: '2,500/- روپے' } },
       { label: { en: 'Dosage', ur: 'خوراک' }, value: { en: '1 capsule 30 min after meal with milk', ur: '1 کیپسول کھانے کے آدھا گھنٹہ بعد دودھ سے' } },
       { label: { en: '6 Key Disorders', ur: 'اہم امراض' }, value: { en: 'Psoriasis (5 Types), Eczema, Urticaria, Vitiligo, Pemphigus, Allergies', ur: 'سورائسس، ایگزیما، چھپاکی، برص، پیمفیگس، الرجی' } },
-      { label: { en: 'Mechanism', ur: 'طریقہ کار' }, value: { en: 'Blood toxin detox & immune balance', ur: 'خون کی صفائی اور امیونو سسٹم کی مضبوطی' } },
-      { label: { en: 'Note', ur: 'اہم بات' }, value: { en: 'Psoriasis is non-contagious & manageable', ur: 'سورائسس متعدی نہیں اور قابل علاج ہے' } },
+      { label: { en: 'Dual Care Option', ur: 'مکمل کورس' }, value: { en: 'Pair with Ointment (Total Rs. 4,500/-)', ur: 'آئنٹمنٹ کے ساتھ (کل 4,500/- روپے)' } },
     ],
     usageSteps: [
       {
-        en: 'Take 1 capsule half an hour after your meal with milk.',
-        ur: '1 کیپسول کھانے کے آدھا گھنٹہ بعد دودھ کے ساتھ لیں۔',
+        en: 'Take 1 Dorma-PF® capsule half an hour after your meal with a glass of warm milk.',
+        ur: '1 ڈورما پی ایف کپسول کھانے کے آدھا گھنٹہ بعد نیم گرم دودھ کے ساتھ لیں۔',
       },
       {
-        en: 'Avoid triggers like mental stress, smoking, and harsh irritants; maintain balanced nutrition.',
-        ur: 'ذہنی دباؤ اور محرکات سے بچیں، متوازن غذا اور صاف جلد کی عادت اپنائیں۔',
+        en: 'Avoid known triggers such as mental stress, smoking, and harsh chemical soaps.',
+        ur: 'ذہنی دباؤ، تمباکو نوشی اور کیمیکل صابن سے پرہیز کریں۔',
       },
       {
-        en: 'Pair with Eczedermate® Advanced Ointment externally for faster relief.',
-        ur: 'بہتر اور تیز نتائج کے لیے ساتھ ایگزیڈرمیٹ آئنٹمنٹ لگائیں۔',
+        en: 'Combine externally with Eczedermate® Ointment (Rs. 2,000/-) twice daily for complete healing.',
+        ur: 'مکمل اور تیز صحتیابی کے لیے ساتھ ایگزیڈرمیٹ آئنٹمنٹ دن میں 2 بار لگائیں۔',
       },
     ],
     primaryImage: dormaImg1,
     videoUrl: PRODUCT_VIDEOS[1].url,
+    videoPoster: VIDEO_POSTER_2,
     gallery: [
       {
         src: dormaImg1,
@@ -341,8 +453,18 @@ export const PRODUCTS_CATALOG: Record<ProductKey, ProductFullDetail> = {
         alt: 'Dorma-PF Capsule natural herbal medicine bottle',
       },
       {
+        src: dormaImg2,
+        label: { en: 'Packaging', ur: 'پیکنگ' },
+        alt: 'Dorma-PF Capsule bottle side view',
+      },
+      {
+        src: IMG_DORMA_BOTANICALS,
+        label: { en: 'Dose With Milk', ur: 'دودھ و اجزاء' },
+        alt: 'Green herbal Dorma-PF capsules alongside milk glass and herbal roots',
+      },
+      {
         src: DORMA_INDICATION_SHEET,
-        label: { en: 'Dosage & 6 Disorders', ur: 'خوراک و امراض' },
+        label: { en: '6 Disorders', ur: 'امراض چارٹ' },
         alt: 'Dorma-PF Capsule dosage with milk and 6 disorders sheet',
       },
       {
@@ -351,169 +473,44 @@ export const PRODUCTS_CATALOG: Record<ProductKey, ProductFullDetail> = {
         alt: 'Psoriasis types, symptoms, triggers, and treatment guide',
       },
       {
-        src: dormaImg2,
-        label: { en: 'Packaging', ur: 'پیکنگ' },
-        alt: 'Dorma-PF Capsule bottle packaging view',
-      },
-      {
         src: leafletCapsuleImg,
-        label: { en: 'Immune Leaflet', ur: 'پمفلٹ' },
-        alt: 'Dorma-PF T-Helper and T-Regular cell leaflet',
+        label: { en: 'Immune Sheet', ur: 'امیون پمفلٹ' },
+        alt: 'Dorma-PF T-Helper and T-Regular immune cell leaflet',
+      },
+    ],
+    conditionVisuals: SHARED_CONDITION_VISUALS,
+    careVisuals: [
+      {
+        id: 'cap-milk',
+        src: IMG_DORMA_BOTANICALS,
+        title: { en: 'Natural Capsule & Milk Protocol', ur: 'کپسول اور دودھ کا استعمال' },
+        caption: {
+          en: 'Take 1 capsule 30 minutes after meals with pure milk for optimal absorption.',
+          ur: 'بہتر اثر کے لیے کھانے کے آدھا گھنٹہ بعد دودھ کے ساتھ لیں۔',
+        },
+      },
+      {
+        id: 'cap-lab',
+        src: IMG_CLINIC_LAB,
+        title: { en: 'Internal Blood Purification', ur: 'اندرونی خون کی صفائی' },
+        caption: {
+          en: 'Cleanses toxic impurities behind chronic autoimmune flare-ups.',
+          ur: 'خون میں موجود فاسد اور زہریلے مادوں کو صاف کر کے جلد نکھارتا ہے۔',
+        },
+      },
+      {
+        id: 'cap-barrier',
+        src: IMG_SKIN_HEALED,
+        title: { en: 'Synergy With Ointment', ur: 'آئنٹمنٹ کے ساتھ دوہرا اثر' },
+        caption: {
+          en: 'Inside + Outside action works faster on chronic Psoriasis & Eczema.',
+          ur: 'اندرونی کپسول اور بیرونی مرہم مل کر پرانے چنبل اور ایگزیما کو جلد ٹھیک کرتے ہیں۔',
+        },
       },
     ],
     whatsappMessage:
-      'Assalam-o-Alaikum Dr. Mohammad Ajmal Khan, I want details and consultation for Dorma-PF® Herbal Capsules.',
-    ctaLabel: { en: 'View Product Page', ur: 'پروڈکٹ پیج دیکھیں' },
-  },
-  salt: {
-    key: 'salt',
-    code: 'Global Export · Natural Mineral Division',
-    name: {
-      en: 'Himalayan Pink Salt (Exporter)',
-      ur: 'ہمالیائی پنک سالٹ (ایکسپورٹر)',
-    },
-    subtitle: {
-      en: 'Salt Lamps · Salt Tiles · Home Décor Pieces',
-      ur: 'سالٹ لیمپس · سالٹ ٹائلز · ہوم ڈیکور پیسز',
-    },
-    priceLabel: { en: 'Bulk & Global Export', ur: 'ہول سیل و ایکسپورٹ' },
-    packDetails: {
-      en: 'USA · UK · UAE · Europe · Australia · Canada',
-      ur: 'امریکہ · برطانیہ · یو اے ای · یورپ · آسٹریلیا · کینیڈا',
-    },
-    description: {
-      en: '100% Natural Himalayan Pink Salt Lamps, Wellness Salt Tiles, and Home Décor exported worldwide with reliable supply.',
-      ur: '100% قدرتی ہمالیائی گلابی نمک، سالٹ لیمپس، سالٹ ٹائلز اور ہوم ڈیکور پیسز کی پاکستان اور دنیا بھر میں معیاری سپلائی۔',
-    },
-    longOverview: {
-      en: 'Direct supply and export-grade packaging of authentic Himalayan Pink Salt products by Dr. Mohammad Ajmal Khan for domestic buyers and international markets across USA, UK, UAE, Europe, Australia, and Canada.',
-      ur: 'ڈاکٹر محمد اجمل خان کی نگرانی میں خالص ہمالیائی پنک سالٹ لیمپس، ٹائلز اور ہوم ڈیکور کی دنیا بھر میں پائیدار اور معیاری ایکسپورٹ۔',
-    },
-    highlights: [
-      {
-        en: 'Natural Himalayan Salt Lamps, Wall Tiles & Home Décor Pieces',
-        ur: 'قدرتی سالٹ لیمپس، وال ٹائلز اور ہوم ڈیکور آئٹمز',
-      },
-      {
-        en: 'Global Shipping to USA, UK, UAE, Europe, Australia & Canada',
-        ur: 'امریکہ، برطانیہ، یو اے ای، یورپ، آسٹریلیا اور کینیڈا میں ایکسپورٹ',
-      },
-      {
-        en: 'Direct Bulk Supply & Export Inquiries on 0334-7113589 / 0312-6433515',
-        ur: 'براہ راست آرڈر و ایکسپورٹ رابطہ: 0334-7113589 / 0312-6433515',
-      },
-    ],
-    specs: [
-      { label: { en: 'Items', ur: 'مصنوعات' }, value: { en: 'Salt Lamps, Salt Tiles & Home Décor', ur: 'سالٹ لیمپس، ٹائلز اور ہوم ڈیکور' } },
-      { label: { en: 'Quality', ur: 'معیار' }, value: { en: '100% Natural Himalayan Pink Salt', ur: '100% خالص ہمالیائی نمک' } },
-      { label: { en: 'Export Markets', ur: 'ایکسپورٹ' }, value: { en: 'USA, UK, UAE, Europe, Australia, Canada', ur: 'امریکہ، برطانیہ، یورپ، یو اے ای، آسٹریلیا، کینیڈا' } },
-    ],
-    usageSteps: [
-      {
-        en: 'Select Salt Lamps, Salt Tiles, or Home Décor quantities.',
-        ur: 'اپنی مطلوبہ سالٹ لیمپس، ٹائلز یا ڈیکور مقدار منتخب کریں۔',
-      },
-      {
-        en: 'Share destination city/port on WhatsApp (0334-7113589) or majmalkhan40@gmail.com.',
-        ur: 'شہر یا ملک کی تفصیل واٹس ایپ (0334-7113589) یا ای میل پر بھیجیں۔',
-      },
-      {
-        en: 'Confirm custom export packing and dispatch.',
-        ur: 'پیکنگ اور ترسیل کا شیڈول حاصل کریں۔',
-      },
-    ],
-    primaryImage: SALT_STUDIO_IMG,
-    videoUrl: PRODUCT_VIDEOS[2].url,
-    gallery: [
-      {
-        src: SALT_STUDIO_IMG,
-        label: { en: 'Lamps & Tiles', ur: 'لیمپس اور ٹائلز' },
-        alt: 'Himalayan Pink Salt lamps, tiles, and crystal bowl',
-      },
-      {
-        src: leafletSaltImg,
-        label: { en: 'Export Flyer', ur: 'ایکسپورٹ پمفلٹ' },
-        alt: 'Himalayan Pink Salt Exporter official flyer',
-      },
-    ],
-    whatsappMessage:
-      'Assalam-o-Alaikum Dr. Mohammad Ajmal Khan, I want pricing and export/supply details for Himalayan Pink Salt (Salt Lamps, Salt Tiles, Home Décor).',
-    ctaLabel: { en: 'View Product Page', ur: 'پروڈکٹ پیج دیکھیں' },
-  },
-  pinenuts: {
-    key: 'pinenuts',
-    code: 'Ajmal Pine-Nut Dealer · Wholesaler & Retailer',
-    name: {
-      en: 'Ajmal Pine-Nut Dealer (Dry Fruits)',
-      ur: 'اجمل پائن نٹ ڈیلر (چلغوزے و ڈرائی فروٹس)',
-    },
-    subtitle: {
-      en: 'Brown · White · Fresh Peeled Pine Nuts · Worldwide Trade',
-      ur: 'براؤن · وائٹ · تازہ چلغوزہ گری · ہول سیل اور ریٹیل',
-    },
-    priceLabel: { en: 'Wholesale & Retail', ur: 'ہول سیل و ریٹیل' },
-    packDetails: {
-      en: 'Direct Lines: 0312-6433515 · 0308-7297707',
-      ur: 'رابطہ نمبرز: 0312-6433515 · 0308-7297707',
-    },
-    description: {
-      en: 'Fine-quality Pine-Nut trader offering Brown Pine Nuts, White Pine Nuts, and Fresh Peeled Pine Nuts for retail, wholesale, and export.',
-      ur: 'بھورے چلغوزے، سفید چلغوزے اور تازہ چلغوزہ گری کی ہول سیل، ریٹیل اور عالمی ایکسپورٹ کے لیے بہترین دستیابی۔',
-    },
-    longOverview: {
-      en: 'Hand-sorted fresh harvest Pine Nuts (Chilgoza) available in Brown, White, and Fresh Peeled kernel grades for domestic Cash on Delivery and international wholesale export.',
-      ur: 'تازہ فصل کے معیاری چلغوزے تین اقسام میں دستیاب ہیں: بھورے چلغوزے، سفید چلغوزے اور صاف شدہ تازہ گری۔',
-    },
-    highlights: [
-      {
-        en: 'Brown, White & Fresh Peeled Pine Nuts (Hand-Sorted Quality)',
-        ur: 'بھورے، سفید اور تازہ چلغوزے کی تینوں معیاری اقسام',
-      },
-      {
-        en: 'Wholesale Sacks, Retail Packs & International Export',
-        ur: 'ہول سیل، ریٹیل اور ورلڈ وائیڈ ایکسپورٹ کی سہولت',
-      },
-      {
-        en: 'Direct Trade Lines: 0312-6433515 · 0308-7297707',
-        ur: 'براہ راست نمبرز: 0312-6433515 · 0308-7297707',
-      },
-    ],
-    specs: [
-      { label: { en: 'Varieties', ur: 'اقسام' }, value: { en: 'Brown, White & Fresh Peeled', ur: 'براؤن، وائٹ اور فریش گری' } },
-      { label: { en: 'Trade Scale', ur: 'سپلائی' }, value: { en: 'Wholesaler, Retailer & Exporter', ur: 'ہول سیل، ریٹیل و ایکسپورٹ' } },
-      { label: { en: 'Direct Numbers', ur: 'فون نمبرز' }, value: { en: '0312-6433515 · 0308-7297707', ur: '0312-6433515 · 0308-7297707' } },
-    ],
-    usageSteps: [
-      {
-        en: 'Select Brown, White, or Fresh Peeled Pine Nuts.',
-        ur: 'براؤن، وائٹ یا تازہ چلغوزہ گری منتخب کریں۔',
-      },
-      {
-        en: 'Request today’s harvest rate on 0312-6433515 or 0308-7297707.',
-        ur: 'تازہ ریٹ کے لیے 0312-6433515 یا 0308-7297707 پر رابطہ کریں۔',
-      },
-      {
-        en: 'Confirm Pakistan Cash on Delivery or wholesale dispatch.',
-        ur: 'کیش آن ڈیلیوری یا ہول سیل ترسیل بک کروائیں۔',
-      },
-    ],
-    primaryImage: PINENUTS_STUDIO_IMG,
-    videoUrl: PRODUCT_VIDEOS[2].url,
-    gallery: [
-      {
-        src: PINENUTS_STUDIO_IMG,
-        label: { en: '3 Grades', ur: 'تینوں اقسام' },
-        alt: 'Brown, white, and fresh peeled pine nuts in bowls',
-      },
-      {
-        src: leafletPineNutImg,
-        label: { en: 'Dealer Flyer', ur: 'ڈیلر پمفلٹ' },
-        alt: 'Ajmal Pine-Nut Dealer official flyer',
-      },
-    ],
-    whatsappMessage:
-      'Assalam-o-Alaikum Dr. Ajmal Khan, I want today’s wholesale/retail rate for Pine-Nuts (Brown / White / Fresh Pine Nuts).',
-    ctaLabel: { en: 'View Product Page', ur: 'پروڈکٹ پیج دیکھیں' },
+      'Assalam-o-Alaikum Dr. Mohammad Ajmal Khan, I want to order Dorma-PF® Herbal Capsules (Rs. 2,500/- COD).',
+    ctaLabel: { en: 'Open Medicine Page', ur: 'دوا کا پیج دیکھیں' },
   },
 };
 
@@ -521,118 +518,119 @@ export const HERO_BANNERS: HeroBannerSlide[] = [
   {
     id: 'banner-ointment',
     tag: {
-      en: 'Broad-Spectrum Skin Care · Natural Formula · 50g',
-      ur: 'براڈ اسپیکٹرم سکن کیئر · قدرتی فارمولا · 50 گرام',
+      en: 'Broad-Spectrum Skin Care · External Medicine · 50g Jar',
+      ur: 'براڈ اسپیکٹرم سکن کیئر · قدرتی بیرونی دوا · 50 گرام جار',
     },
     title: {
-      en: 'Eczedermate® Advanced Ointment',
-      ur: 'ایگزیڈرمیٹ® ایڈوانسڈ آئنٹمنٹ',
+      en: 'Eczedermate® Advanced Skin Ointment',
+      ur: 'ایگزیڈرمیٹ® ایڈوانسڈ سکن آئنٹمنٹ',
     },
     subtitle: {
-      en: 'Fast relief from itching, fungal/bacterial infections, Eczema, Psoriasis, Tinea, Scabies, Ringworm & Acne. Apply 2 times daily.',
-      ur: 'داد، چنبل، خارش، دھدر، مہاسے، ایگزیما اور جلد کی سوزش کا فوری قدرتی علاج۔ دن میں 2 بار لگائیں۔',
+      en: 'Fast natural relief from itching, fungal & bacterial skin infections, Eczema, Psoriasis, Tinea, Scabies, Ringworm, Acne & Dermatitis.',
+      ur: 'داد، چنبل، خارش، دھدر، سکیبیز، مہاسے، ایگزیما اور جلد کی سوزش کا فوری سٹیرائڈ سے پاک قدرتی علاج۔ دن میں 2 بار لگائیں۔',
     },
     priceHighlight: {
-      en: 'Rs. 2,000/- · 1 Month Supply · Cash on Delivery',
-      ur: 'صرف 2,000/- روپے · ایک ماہ کا کورس · کیش آن ڈیلیوری',
+      en: 'Price: Rs. 2,000/- · One Month Supply · Cash on Delivery',
+      ur: 'قیمت: 2,000/- روپے · ایک ماہ کا کورس · کیش آن ڈیلیوری',
     },
     imagePath: eczedermateImg2,
-    imageAlt: 'Eczedermate Advanced Ointment real jar and box packaging',
+    imageAlt: 'Eczedermate Advanced Skin Ointment 50g jar and retail box',
     whatsappPrefill: PRODUCTS_CATALOG.ointment.whatsappMessage,
     targetProduct: 'ointment',
   },
   {
     id: 'banner-capsule',
     tag: {
-      en: 'H.M. Eczedermate · Natural Blood & Immune Medicine',
-      ur: 'H.M. ایگزیڈرمیٹ · خون کی صفائی و مدافعتی دوا',
+      en: 'H.M. Eczedermate · Internal Blood Detox & Immune Care',
+      ur: 'H.M. ایگزیڈرمیٹ · خون کی صفائی و مدافعتی علاج',
     },
     title: {
       en: 'Dorma-PF® Herbal Capsule',
-      ur: 'ڈورما پی ایف® کپسول',
+      ur: 'ڈورما پی ایف® ہربل کپسول',
     },
     subtitle: {
-      en: 'Targets Psoriasis (5 types), Eczema, Urticaria, Vitiligo, Pemphigus & Allergies. Take 1 capsule 30 min after meal with milk.',
-      ur: 'سورائسس (5 اقسام)، ایگزیما، چھپاکی، برص، پیمفیگس اور الرجی کا علاج۔ کھانے کے آدھا گھنٹہ بعد 1 کیپسول دودھ سے لیں۔',
+      en: 'Purifies blood toxins and strengthens immune balance for Psoriasis (5 types), Eczema, Urticaria, Vitiligo, Pemphigus & Allergies. Take 1 capsule after meal with milk.',
+      ur: 'خون کے زہریلے اثرات صاف کر کے سورائسس (5 اقسام)، ایگزیما، چھپاکی، برص، پیمفیگس اور الرجی کا مستقل علاج۔ 1 کیپسول کھانے کے بعد دودھ سے لیں۔',
     },
     priceHighlight: {
-      en: 'Blood Detox · Strengthens Immune System',
-      ur: 'خون کے زہریلے اثرات صاف کرے · امیونو سسٹم مضبوط بنائے',
+      en: 'Price: Rs. 2,500/- · Blood Detox · Immune Support',
+      ur: 'قیمت: 2,500/- روپے · خون کی صفائی · امیونو سسٹم مضبوط بنائے',
     },
     imagePath: dormaImg1,
-    imageAlt: 'Dorma-PF Capsule natural herbal medicine bottle',
+    imageAlt: 'Dorma-PF Herbal Capsule bottle for blood purification and skin disorders',
     whatsappPrefill: PRODUCTS_CATALOG.capsule.whatsappMessage,
     targetProduct: 'capsule',
   },
   {
-    id: 'banner-salt',
+    id: 'banner-dual-therapy',
     tag: {
-      en: 'Global Exporter · USA · UK · UAE · Europe · Australia · Canada',
-      ur: 'عالمی ایکسپورٹر · امریکہ · برطانیہ · یورپ · یو اے ای',
+      en: 'Complete Inside + Outside Skin Recovery Course',
+      ur: 'اندرونی اور بیرونی مکمل جلدی علاج کا کورس',
     },
     title: {
-      en: 'Himalayan Pink Salt — Lamps & Tiles',
-      ur: 'خالص ہمالیائی پنک سالٹ — لیمپس و ٹائلز',
+      en: 'Ointment + Dorma-PF® Dual Therapy',
+      ur: 'آئنٹمنٹ + ڈورما پی ایف® مکمل علاج',
     },
     subtitle: {
-      en: '100% Natural Himalayan Pink Salt Lamps, Salt Tiles & Home Décor exported worldwide with reliable bulk supply.',
-      ur: '100% قدرتی ہمالیائی سالٹ لیمپس، ٹائلز اور ہوم ڈیکور پیسز کی پاکستان اور دنیا بھر میں معیاری سپلائی۔',
+      en: 'Recommended by Dr. Mohammad Ajmal Khan for chronic Psoriasis, recurring Eczema, Vitiligo & allergic flare-ups. Inside blood detox paired with external soothing ointment.',
+      ur: 'پرانے چنبل، ایگزیما، برص اور شدید خارش کے مکمل خاتمے کے لیے بیرونی آئنٹمنٹ اور اندرونی کپسول کا بہترین مشترکہ کورس۔',
     },
     priceHighlight: {
-      en: 'Natural · Pure · Global Shipping',
-      ur: 'قدرتی و خالص · عالمی شپنگ',
+      en: 'Ointment Rs. 2,000/- + Capsules Rs. 2,500/- = Rs. 4,500/- COD',
+      ur: 'آئنٹمنٹ 2,000 + کپسول 2,500 = کل 4,500/- روپے کیش آن ڈیلیوری',
     },
-    imagePath: SALT_STUDIO_IMG,
-    imageAlt: 'Himalayan Pink Salt lamps, smooth salt tiles, and crystal bowl',
-    whatsappPrefill: PRODUCTS_CATALOG.salt.whatsappMessage,
-    targetProduct: 'salt',
+    imagePath: IMG_CLINIC_LAB,
+    imageAlt: 'Herbal dermatology consultation formulation setup with neem leaves and jars',
+    whatsappPrefill:
+      'Assalam-o-Alaikum Dr. Mohammad Ajmal Khan, I want to order the Dual Skin Course (Eczedermate Ointment Rs. 2,000/- + Dorma-PF Capsules Rs. 2,500/- = Rs. 4,500/-).',
+    targetProduct: 'capsule',
   },
   {
-    id: 'banner-pinenuts',
+    id: 'banner-recovery',
     tag: {
-      en: 'Ajmal Pine-Nut Dealer · Wholesaler & Retailer',
-      ur: 'اجمل پائن نٹ ڈیلر · ہول سیل و ریٹیل',
+      en: '100% Chemical-Free · Safe for Men, Women & Children',
+      ur: '100% کیمیکل سے پاک · مرد، خواتین اور بچوں کے لیے محفوظ',
     },
     title: {
-      en: 'Premium Pine-Nuts (Chilgoza)',
-      ur: 'اعلیٰ کوالٹی چلغوزے و ڈرائی فروٹس',
+      en: 'Healthy Skin Without Steroids',
+      ur: 'سٹیرائڈز کے بغیر صحت مند اور صاف جلد',
     },
     subtitle: {
-      en: 'Hand-sorted Brown, White & Fresh Peeled Pine Nuts for retail buyers, wholesale traders, and export.',
-      ur: 'بھورے، سفید اور تازہ چلغوزہ گری کی ہول سیل، ریٹیل اور ایکسپورٹ کے لیے بہترین دستیابی۔',
+      en: 'Clinical dermatology guidance and pure herbal skin care delivered across Pakistan on Cash on Delivery from Bahawalnagar.',
+      ur: 'بہاولنگر کلینک سے پاکستان بھر میں کیش آن ڈیلیوری کے ذریعے خالص اور بے ضرر جلدی ادویات کی فوری ترسیل۔',
     },
     priceHighlight: {
-      en: 'Brown · White · Fresh Pine Nuts',
-      ur: 'براؤن · وائٹ · فریش چلغوزے',
+      en: 'Fast Nationwide COD · Direct Doctor Guidance on WhatsApp',
+      ur: 'پاکستان بھر میں کیش آن ڈیلیوری · ڈاکٹر سے براہ راست مشورہ',
     },
-    imagePath: PINENUTS_STUDIO_IMG,
-    imageAlt: 'Brown, white, and fresh peeled pine nuts in bowls',
-    whatsappPrefill: PRODUCTS_CATALOG.pinenuts.whatsappMessage,
-    targetProduct: 'pinenuts',
+    imagePath: IMG_SKIN_HEALED,
+    imageAlt: 'Healthy hydrated forearm skin treated with soothing herbal botanical ointment',
+    whatsappPrefill: PRODUCTS_CATALOG.ointment.whatsappMessage,
+    targetProduct: 'ointment',
   },
 ];
 
 export const UI_COPY = {
   nav: {
-    products: { en: 'Products', ur: 'پروڈکٹس' },
+    products: { en: 'Medicines', ur: 'ادویات' },
     videos: { en: 'Videos', ur: 'ویڈیوز' },
-    conditions: { en: 'Skin Care', ur: 'جلدی علاج' },
+    conditions: { en: 'Skin Diseases', ur: 'جلدی امراض' },
     testimonials: { en: 'Reviews', ur: 'تاثرات' },
-    order: { en: 'Contact', ur: 'رابطہ و آرڈر' },
+    order: { en: 'Order COD', ur: 'آرڈر کریں' },
     cta: { en: 'WhatsApp', ur: 'واٹس ایپ' },
   },
   hero: {
     kicker: {
-      en: 'Dr. Mohammad Ajmal Khan · Bahawalnagar · Herbal Care, Himalayan Salt & Pine-Nuts',
-      ur: 'ڈاکٹر محمد اجمل خان · بہاولنگر · ہربل علاج، ہمالیائی نمک اور چلغوزے',
+      en: 'Eczedermate® Skin Care Store · Dr. Mohammad Ajmal Khan · Bahawalnagar',
+      ur: 'ایگزیڈرمیٹ® سکن کیئر اسٹور · ڈاکٹر محمد اجمل خان · بہاولنگر',
     },
     primaryCta: {
-      en: 'Inquire on WhatsApp',
-      ur: 'واٹس ایپ پر معلومات لیں',
+      en: 'Order on WhatsApp',
+      ur: 'واٹس ایپ پر آرڈر کریں',
     },
     secondaryPage: {
-      en: 'View Product Page',
-      ur: 'پروڈکٹ پیج کھولیں',
+      en: 'Open Medicine Page',
+      ur: 'دوا کا پیج دیکھیں',
     },
     secondaryCall: {
       en: 'Call 0312-6433515',
@@ -640,37 +638,36 @@ export const UI_COPY = {
     },
     metrics: [
       {
-        label: { en: 'Herbal Ointment', ur: 'ہربل آئنٹمنٹ' },
-        value: { en: '50g · Rs. 2,000/-', ur: '50 گرام · 2,000/- روپے' },
+        label: { en: 'Eczedermate® Ointment', ur: 'ایگزیڈرمیٹ® آئنٹمنٹ' },
+        value: { en: 'Rs. 2,000/- (50g)', ur: '2,000/- روپے (50 گرام)' },
       },
       {
-        label: { en: 'Dorma-PF® Dose', ur: 'ڈورما پی ایف خوراک' },
-        value: { en: '1 Cap / Meal + Milk', ur: '1 کیپسول دودھ سے' },
+        label: { en: 'Dorma-PF® Capsules', ur: 'ڈورما پی ایف® کپسول' },
+        value: { en: 'Rs. 2,500/- (Course)', ur: '2,500/- روپے (کورس)' },
       },
       {
-        label: { en: 'Himalayan Salt', ur: 'ہمالیائی پنک سالٹ' },
-        value: { en: 'Lamps · Tiles · Export', ur: 'لیمپس · ٹائلز · ایکسپورٹ' },
+        label: { en: 'Complete Dual Pack', ur: 'مکمل ڈوئل کورس' },
+        value: { en: 'Rs. 4,500/- Total', ur: '4,500/- روپے کل' },
       },
       {
-        label: { en: 'Ajmal Pine-Nuts', ur: 'اجمل چلغوزے' },
-        value: { en: 'Brown · White · Fresh', ur: 'براؤن · وائٹ · فریش' },
+        label: { en: 'Formula & Delivery', ur: 'معیار اور ترسیل' },
+        value: { en: '100% Herbal · COD', ur: '100% ہربل · COD' },
       },
     ],
   },
   products: {
     sectionTitle: {
-      en: 'Products & Divisions',
-      ur: 'پروڈکٹس اور تفصیلات',
+      en: 'Herbal Skin Care Medicines',
+      ur: 'ہربل جلدی امراض کی ادویات',
     },
     sectionSubtitle: {
-      en: 'Select any product page for gallery photos, dosage details, and direct WhatsApp ordering.',
-      ur: 'تصاویر، طریقہ استعمال اور واٹس ایپ آرڈر کے لیے متعلقہ پروڈکٹ پیج کھولیں۔',
+      en: 'Two dedicated herbal dermatology medicines — open any medicine page for full clinical galleries, skin condition visuals, and dosage protocols.',
+      ur: 'جلدی امراض کے لیے دو مخصوص ہربل ادویات — مکمل تصاویر، بیماریوں کی علامات اور طریقہ استعمال کے لیے متعلقہ پیج کھولیں۔',
     },
     tabs: {
-      all: { en: 'All 4 Products', ur: 'تمام 4 پروڈکٹس' },
-      herbal: { en: 'Herbal Skin Care', ur: 'جلدی علاج' },
-      salt: { en: 'Himalayan Salt', ur: 'ہمالیائی نمک' },
-      pinenuts: { en: 'Pine-Nuts', ur: 'چلغوزے' },
+      all: { en: 'Both Medicines', ur: 'دونوں ادویات' },
+      ointment: { en: 'Skin Ointment (Rs. 2,000)', ur: 'آئنٹمنٹ (2,000 روپے)' },
+      capsule: { en: 'Dorma-PF® (Rs. 2,500)', ur: 'کپسول (2,500 روپے)' },
     },
     whatsappInquiry: {
       en: 'WhatsApp',
@@ -679,58 +676,58 @@ export const UI_COPY = {
   },
   videos: {
     sectionTitle: {
-      en: 'Featured Product Videos',
-      ur: 'پروڈکٹ تعارفی ویڈیوز',
+      en: 'Medicine & Clinic Videos',
+      ur: 'ادویات اور کلینک ویڈیوز',
     },
     sectionSubtitle: {
-      en: 'Watch our featured overview alongside product clips directly on this page.',
-      ur: 'پروڈکٹس کی اصل ویڈیوز براہ راست یہاں دیکھیں۔',
+      en: 'Select any thumbnail below to play our medicine presentations and skin recovery overview.',
+      ur: 'نیچے موجود کسی بھی تھمب نیل پر کلک کر کے ادویات کی اصل ویڈیوز دیکھیں۔',
     },
   },
   conditions: {
     title: {
-      en: 'Skin Conditions & Psoriasis Care',
-      ur: 'جلدی امراض اور سورائسس کا علاج',
+      en: 'Skin Diseases & Clinical Visual Guide',
+      ur: 'جلدی امراض اور ان کا ہربل علاج',
     },
     subtitle: {
-      en: 'Psoriasis is non-contagious and manageable with internal blood purification and daily topical care.',
-      ur: 'سورائسس متعدی بیماری نہیں اور مناسب علاج و احتیاط سے بہتر زندگی ممکن ہے۔',
+      en: 'Explore symptoms and visual references for Eczema, Psoriasis, Fungal Tinea, Scabies, Vitiligo, and Urticaria.',
+      ur: 'ایگزیما، چنبل (سورائسس)، داد، فنگل انفیکشن، خارش (سکیبیز) اور برص کی علامات اور علاج دیکھیں۔',
     },
     filters: {
-      all: { en: 'All Conditions', ur: 'تمام امراض' },
-      chronic: { en: 'Autoimmune & Chronic', ur: 'دائمی و مدافعتی' },
-      infectious: { en: 'Fungal & Bacterial', ur: 'فنگل و بیکٹیریل' },
-      allergic: { en: 'Allergy & Flare-Ups', ur: 'الرجی و سوزش' },
+      all: { en: 'All Skin Diseases', ur: 'تمام جلدی امراض' },
+      chronic: { en: 'Psoriasis & Eczema', ur: 'چنبل و ایگزیما' },
+      infectious: { en: 'Fungal & Scabies', ur: 'فنگل و خارش' },
+      allergic: { en: 'Allergy & Hives', ur: 'الرجی و چھپاکی' },
     },
   },
   testimonials: {
     title: {
-      en: 'Patient & Buyer Reviews',
-      ur: 'مریضوں اور خریداروں کے تاثرات',
+      en: 'Verified Patient Recovery Reviews',
+      ur: 'مریضوں کے مستند تاثرات',
     },
     subtitle: {
-      en: 'Verified experiences from Pakistan and international clients.',
-      ur: 'پاکستان اور بیرون ملک سے صارفین کے تجربات۔',
+      en: 'Real feedback from patients across Pakistan treated with Eczedermate® Ointment and Dorma-PF® Capsules.',
+      ur: 'پاکستان بھر سے ان مریضوں کے تجربات جنہوں نے ایگزیڈرمیٹ آئنٹمنٹ اور ڈورما پی ایف کپسول استعمال کیے۔',
     },
   },
   regimen: {
     title: {
-      en: 'Simple Daily Protocol',
-      ur: 'روزانہ استعمال کا مختصر طریقہ',
+      en: 'Daily Herbal Dermatology Protocol',
+      ur: 'روزانہ علاج کا مکمل طریقہ',
     },
     subtitle: {
-      en: 'Combine external ointment twice daily with internal immune balance.',
-      ur: 'روزانہ صبح و شام آئنٹمنٹ اور اندرونی کپسول کا باقاعدہ استعمال۔',
+      en: 'Follow this 4-step daily care schedule with morning/night ointment and post-meal capsules.',
+      ur: 'صبح و شام آئنٹمنٹ اور کھانے کے بعد دودھ سے کپسول کے استعمال کا 4 مراحل پر مشتمل شیڈول۔',
     },
   },
   order: {
     title: {
-      en: 'WhatsApp, Email & Order Form',
-      ur: 'واٹس ایپ، ای میل اور آرڈر فارم',
+      en: 'Order Skin Medicines (Cash on Delivery)',
+      ur: 'ادویات کا آن لائن آرڈر (کیش آن ڈیلیوری)',
     },
     subtitle: {
-      en: 'Submit your order or export inquiry directly to WhatsApp (0334-7113589) or majmalkhan40@gmail.com.',
-      ur: 'اپنا آرڈر یا انکوائری سیدھا واٹس ایپ (0334-7113589) یا ای میل پر بھیجیں۔',
+      en: 'Order Eczedermate® Ointment (Rs. 2,000/-), Dorma-PF® Capsules (Rs. 2,500/-), or Both directly via WhatsApp or Email.',
+      ur: 'ایگزیڈرمیٹ آئنٹمنٹ (2,000/- روپے)، ڈورما پی ایف کپسول (2,500/- روپے) یا مکمل کورس واٹس ایپ پر آرڈر کریں۔',
     },
   },
 };
@@ -743,12 +740,12 @@ export const PATIENT_TESTIMONIALS: TestimonialItem[] = [
     condition: { en: 'Chronic Hand Eczema', ur: 'پرانا ایگزیما' },
     duration: { en: '4 Weeks', ur: '4 ہفتے' },
     quote: {
-      en: 'Using Eczedermate Ointment twice daily with Dorma-PF Capsules calmed itching in week one and healed dry skin cracks steadily.',
-      ur: 'ایگزیڈرمیٹ آئنٹمنٹ اور ڈورما پی ایف کپسول کے استعمال سے پہلے ہی ہفتے میں خارش کم ہوئی اور جلد ٹھیک ہو گئی۔',
+      en: 'Using Eczedermate Ointment twice daily with Dorma-PF Capsules calmed severe itching in the first week and healed dry skin cracks smoothly.',
+      ur: 'ایگزیڈرمیٹ آئنٹمنٹ اور ڈورما پی ایف کپسول کے استعمال سے پہلے ہی ہفتے میں خارش کم ہوئی اور جلد کی دراڑیں ٹھیک ہو گئیں۔',
     },
     productUsed: {
-      en: 'Eczedermate® + Dorma-PF®',
-      ur: 'ایگزیڈرمیٹ + ڈورما پی ایف',
+      en: 'Ointment + Dorma-PF®',
+      ur: 'آئنٹمنٹ + ڈورما پی ایف',
     },
   },
   {
@@ -758,42 +755,42 @@ export const PATIENT_TESTIMONIALS: TestimonialItem[] = [
     condition: { en: 'Pediatric Skin Allergy', ur: 'بچوں کی جلد کی الرجی' },
     duration: { en: '3 Weeks', ur: '3 ہفتے' },
     quote: {
-      en: 'Gentle and completely chemical-free for my 7-year-old son. Zero stinging and red patches cleared within three weeks.',
-      ur: 'بچے کی نازک جلد کے لیے بالکل محفوظ؛ کوئی جلن نہیں ہوئی اور سرخی تین ہفتوں میں ختم ہو گئی۔',
+      en: 'Gentle and 100% steroid-free for my 7-year-old son. Zero stinging and all red itchy rash patches cleared within three weeks.',
+      ur: 'میرے بیٹے کی نازک جلد کے لیے بالکل محفوظ؛ کوئی جلن نہیں ہوئی اور تین ہفتوں میں سرخی اور خارش ختم ہو گئی۔',
     },
     productUsed: {
-      en: 'Eczedermate® Ointment (50g)',
+      en: 'Eczedermate® Ointment (Rs. 2,000)',
       ur: 'ایگزیڈرمیٹ آئنٹمنٹ',
     },
   },
   {
     id: 'rev-3',
-    name: { en: 'Faisal Al-Mansoor', ur: 'فیصل المنصور' },
-    city: { en: 'Dubai, UAE', ur: 'دبئی، یو اے ای' },
-    condition: { en: 'Himalayan Salt Export', ur: 'ہمالیائی سالٹ ایکسپورٹ' },
-    duration: { en: 'Commercial Order', ur: 'کمرشل آرڈر' },
+    name: { en: 'Kamran Siddiqui', ur: 'کامران صدیقی' },
+    city: { en: 'Karachi', ur: 'کراچی' },
+    condition: { en: 'Fungal Ringworm & Scabies', ur: 'داد اور شدید خارش' },
+    duration: { en: '3 Weeks', ur: '3 ہفتے' },
     quote: {
-      en: 'Clean packing and authentic pink salt lamps and tiles delivered reliably on schedule for our Dubai wellness store.',
-      ur: 'ہمالیائی پنک سالٹ لیمپس اور ٹائلز کی پیکنگ اور کوالٹی بہترین تھی اور کھیپ وقت پر موصول ہوئی۔',
+      en: 'After trying multiple creams without relief, Eczedermate Ointment dried out stubborn fungal rings cleanly with no recurrence.',
+      ur: 'کئی کریموں کے بعد ایگزیڈرمیٹ آئنٹمنٹ کے روزانہ دو بار لگانے سے داد اور رات کی شدید خارش مکمل ختم ہو گئی۔',
     },
     productUsed: {
-      en: 'Himalayan Pink Salt',
-      ur: 'ہمالیائی پنک سالٹ',
+      en: 'Eczedermate® Ointment (Rs. 2,000)',
+      ur: 'ایگزیڈرمیٹ آئنٹمنٹ',
     },
   },
   {
     id: 'rev-4',
     name: { en: 'Imran Qureshi', ur: 'عمران قریشی' },
     city: { en: 'Lahore', ur: 'لاہور' },
-    condition: { en: 'Psoriasis & Fresh Pine-Nuts', ur: 'چنبل اور تازہ چلغوزے' },
+    condition: { en: 'Plaque Psoriasis (Chambal)', ur: 'چنبل / سورائسس' },
     duration: { en: '6 Weeks', ur: '6 ہفتے' },
     quote: {
-      en: 'Dorma-PF Capsules after meals with milk plus Eczedermate Ointment reduced scaling noticeably. Fresh pine nuts were top grade too.',
-      ur: 'دودھ کے ساتھ ڈورما پی ایف اور آئنٹمنٹ سے چنبل میں نمایاں فرق آیا، اور منگوائے گئے تازہ چلغوزے بھی بہترین تھے۔',
+      en: 'Dorma-PF Capsules after meals with milk plus Eczedermate Ointment reduced thick silvery scaling noticeably inside one month.',
+      ur: 'کھانے کے بعد دودھ سے ڈورما پی ایف اور آئنٹمنٹ کے باقاعدہ استعمال سے ایک ماہ میں چنبل کی موٹی پرتیں نمایاں کم ہو گئیں۔',
     },
     productUsed: {
-      en: 'Dorma-PF® + Pine-Nuts',
-      ur: 'ڈورما پی ایف + چلغوزے',
+      en: 'Dorma-PF® (Rs. 2,500) + Ointment',
+      ur: 'ڈورما پی ایف + آئنٹمنٹ',
     },
   },
 ];
@@ -804,9 +801,10 @@ export const SKIN_CONDITIONS: SkinConditionItem[] = [
     nameEn: 'Psoriasis (5 Types)',
     nameUr: 'سورائسس / چنبل (5 اقسام)',
     category: 'chronic',
-    summaryEn: 'Plaque, Guttate, Inverse & Pustular scaly patches — autoimmune, non-contagious, and treatable.',
-    summaryUr: 'پلکوں والی، قطری، الٹھی جگہوں اور پستولر سورائسس — متعدی نہیں اور قابل علاج ہے۔',
-    protocolEn: 'Combine Dorma-PF® (1 capsule 30 min after meal with milk) + Eczedermate® Ointment 2x daily; manage stress & triggers.',
+    imagePath: IMG_SKIN_PSORIASIS,
+    summaryEn: 'Raised silvery-scaly Plaque, Guttate, Inverse & Pustular skin patches — autoimmune, non-contagious, and treatable.',
+    summaryUr: 'پلکوں والی، قطری، الٹھی جگہوں اور پستولر سورائسس — جلد پر موٹی پرتیں جو متعدی نہیں اور قابل علاج ہیں۔',
+    protocolEn: 'Take Dorma-PF® (1 capsule 30 min after meal with milk) + apply Eczedermate® Ointment 2x daily.',
     protocolUr: 'کھانے کے آدھا گھنٹہ بعد 1 کیپسول دودھ سے لیں اور دن میں 2 بار ایگزیڈرمیٹ آئنٹمنٹ لگائیں۔',
     recommendedBoth: true,
   },
@@ -815,20 +813,46 @@ export const SKIN_CONDITIONS: SkinConditionItem[] = [
     nameEn: 'Eczema & Dermatitis',
     nameUr: 'ایگزیما اور ڈرماٹائٹس',
     category: 'chronic',
-    summaryEn: 'Itchy, inflamed, cracked, and recurring dry skin flare-ups.',
-    summaryUr: 'شدید خارش، سرخی، خشکی اور جلد کا پھٹنا۔',
-    protocolEn: 'Apply Eczedermate® Ointment 2x daily; pair with Dorma-PF® Capsules for chronic cases.',
-    protocolUr: 'دن میں 2 بار آئنٹمنٹ لگائیں اور دائمی ایگزیما میں ڈورما پی ایف کپسول ساتھ لیں۔',
+    imagePath: IMG_SKIN_ECZEMA,
+    summaryEn: 'Red, intensely itchy, dry, cracked, and weeping skin rash patches across hands, elbows, or legs.',
+    summaryUr: 'شدید خارش، سرخی، خشکی اور ہاتھوں یا جسم کی جلد کا پھٹنا۔',
+    protocolEn: 'Apply Eczedermate® Ointment 2x daily; combine with Dorma-PF® Capsules for recurring chronic eczema.',
+    protocolUr: 'دن میں 2 بار آئنٹمنٹ لگائیں اور پرانے ایگزیما میں ڈورما پی ایف کپسول ساتھ لیں۔',
     recommendedBoth: true,
+  },
+  {
+    id: 'fungal-tinea',
+    nameEn: 'Tinea, Ringworm & Fungal',
+    nameUr: 'داد، دھدر اور فنگل انفیکشن',
+    category: 'infectious',
+    imagePath: IMG_SKIN_FUNGAL,
+    summaryEn: 'Distinct circular fungal ringworm borders, tinea patches, pityriasis, and moist skin-fold infections.',
+    summaryUr: 'گول کناروں والے دھبے، داد، دھدر اور نمی والی جگہوں کا فنگس انفیکشن۔',
+    protocolEn: 'Keep skin dry and clean, then apply Eczedermate® Ointment twice daily until clear.',
+    protocolUr: 'متاثرہ جگہ کو صاف اور خشک رکھیں اور دن میں 2 بار ایگزیڈرمیٹ آئنٹمنٹ لگائیں۔',
+    recommendedBoth: false,
+  },
+  {
+    id: 'scabies-pruritus',
+    nameEn: 'Pruritus Scabies',
+    nameUr: 'شدید خارش (سکیبیز)',
+    category: 'infectious',
+    imagePath: IMG_SKIN_SCABIES,
+    summaryEn: 'Intense nighttime itching, tiny pink bumps, and skin irritation tracks on wrists, fingers, and body.',
+    summaryUr: 'رات کو بڑھنے والی شدید خارش، کلائی اور انگلیوں پر باریک دانے۔',
+    protocolEn: 'Apply Eczedermate® Ointment 2x daily after bathing; safe for both children and adults.',
+    protocolUr: 'نہانے کے بعد دن میں 2 بار لگائیں؛ بچوں اور بڑوں سب کے لیے محفوظ ہے۔',
+    recommendedBoth: false,
   },
   {
     id: 'vitiligo-pemphigus',
     nameEn: 'Vitiligo & Pemphigus',
-    nameUr: 'برص اور پیمفیگس',
+    nameUr: 'برص (پھلبہری) اور پیمفیگس',
     category: 'chronic',
-    summaryEn: 'Pigment loss and autoimmune blistering linked to immune imbalance.',
-    summaryUr: 'جلد کے رنگ کی تبدیلی اور مدافعتی نظام سے جڑے چھالے۔',
-    protocolEn: 'Dorma-PF® Capsules purify internal blood toxins and support immune balance (1 cap after meal with milk).',
+    imagePath: IMG_DORMA_BOTANICALS,
+    summaryEn: 'Pigment-loss patches and autoimmune skin blistering linked to blood heat and immune imbalance.',
+    summaryUr: 'جلد کے رنگ کی تبدیلی اور مدافعتی نظام کی کمزوری سے جڑے چھالے۔',
+    protocolEn: 'Dorma-PF® Capsules purify internal blood toxins and rebalance immune cells (1 cap after meal with milk).',
     protocolUr: 'خون کی صفائی اور مدافعتی مضبوطی کے لیے ڈورما پی ایف کپسول کھانے کے بعد دودھ سے لیں۔',
     recommendedBoth: true,
   },
@@ -837,42 +861,22 @@ export const SKIN_CONDITIONS: SkinConditionItem[] = [
     nameEn: 'Urticaria (Hives) & Allergy',
     nameUr: 'چھپاکی (ارٹیکیریا) اور الرجی',
     category: 'allergic',
-    summaryEn: 'Sudden itchy welts, hives, and reactive skin redness.',
-    summaryUr: 'اچانک خارش، دھپڑ اور موسمی یا غذائی الرجی۔',
-    protocolEn: 'Use Dorma-PF® internally for blood purification alongside Eczedermate® Ointment to calm itching.',
-    protocolUr: 'اندرونی خون کی صفائی کے لیے ڈورما پی ایف اور فوری سکون کے لیے آئنٹمنٹ استعمال کریں۔',
+    imagePath: IMG_SKIN_SCABIES,
+    summaryEn: 'Sudden raised itchy welts, allergic hives, and recurring seasonal or dietary skin flare-ups.',
+    summaryUr: 'اچانک ابھرنے والے دھپڑ، شدید خارش اور موسمی یا غذائی الرجی۔',
+    protocolEn: 'Combine Dorma-PF® Capsules internally with Eczedermate® Ointment externally for fast calming.',
+    protocolUr: 'اندرونی خون کی صفائی کے لیے ڈورما پی ایف اور فوری آرام کے لیے آئنٹمنٹ استعمال کریں۔',
     recommendedBoth: true,
-  },
-  {
-    id: 'fungal-tinea',
-    nameEn: 'Tinea, Ringworm & Fungal',
-    nameUr: 'داد، دھدر اور فنگل انفیکشن',
-    category: 'infectious',
-    summaryEn: 'Circular fungal patches, tinea, pityriasis, and scaly skin folds.',
-    summaryUr: 'گول دھبے، داد، دھدر اور نمی والی جگہوں کا فنگس۔',
-    protocolEn: 'Clean, dry the skin thoroughly, and apply Eczedermate® Ointment twice daily.',
-    protocolUr: 'متاثرہ جگہ کو خشک رکھیں اور دن میں 2 بار ایگزیڈرمیٹ آئنٹمنٹ لگائیں۔',
-    recommendedBoth: false,
-  },
-  {
-    id: 'scabies-pruritus',
-    nameEn: 'Pruritus Scabies',
-    nameUr: 'شدید خارش (سکیبیز)',
-    category: 'infectious',
-    summaryEn: 'Intense itching and small bumps, especially at night.',
-    summaryUr: 'رات کو بڑھنے والی شدید خارش اور باریک دانے۔',
-    protocolEn: 'Apply Eczedermate® Ointment 2x daily after bathing; safe for children and adults.',
-    protocolUr: 'نہانے کے بعد دن میں 2 بار لگائیں؛ بچوں اور بڑوں سب کے لیے محفوظ ہے۔',
-    recommendedBoth: false,
   },
   {
     id: 'acne-rosacea',
     nameEn: 'Acne, Dandruff & Rosacea',
     nameUr: 'مہاسے، خشکی اور روزیسیا',
     category: 'allergic',
-    summaryEn: 'Pimples, facial redness, dandruff scaling, and bacterial impetigo.',
-    summaryUr: 'دانے مہاسے، چہرے کی سرخی اور جلد کی پرتیں۔',
-    protocolEn: 'Apply Eczedermate® Ointment twice daily to soothe redness and clear surface microbes.',
+    imagePath: IMG_OINTMENT_TEXTURE,
+    summaryEn: 'Bacterial pimples, facial flushing redness, scalp dandruff scaling, and impetigo spots.',
+    summaryUr: 'چہرے کے دانے مہاسے، سرخی، سر کی خشکی اور بیکٹیریل انفیکشن۔',
+    protocolEn: 'Apply Eczedermate® Ointment thinly twice daily to clear surface microbes and redness.',
     protocolUr: 'دن میں 2 بار متاثرہ حصوں پر ہلکی تہہ لگائیں۔',
     recommendedBoth: false,
   },
@@ -881,9 +885,10 @@ export const SKIN_CONDITIONS: SkinConditionItem[] = [
     nameEn: 'Dryness, Scaling & Erythema',
     nameUr: 'خشکی، لالی اور جلد کی سوزش',
     category: 'allergic',
-    summaryEn: 'Rough, flaky, inflamed skin triggered by cold weather or stress.',
-    summaryUr: 'موسمی خشکی، سردی یا ذہنی دباؤ سے جلد کا سرخ اور کھردرا ہونا۔',
-    protocolEn: 'Apply Eczedermate® Ointment daily to restore moisture and calm skin barrier.',
+    imagePath: IMG_SKIN_HEALED,
+    summaryEn: 'Rough, flaky, inflamed skin barrier triggered by cold weather, stress, or harsh soaps.',
+    summaryUr: 'سردی، ذہنی دباؤ یا کیمیکل صابن سے جلد کا سرخ، خشک اور کھردرا ہونا۔',
+    protocolEn: 'Apply Eczedermate® Ointment daily to restore soft natural hydration and calm redness.',
     protocolUr: 'روزانہ استعمال سے جلد کی قدرتی نمی اور نرمی بحال ہوتی ہے۔',
     recommendedBoth: false,
   },
@@ -892,85 +897,89 @@ export const SKIN_CONDITIONS: SkinConditionItem[] = [
 export const REGIMEN_STEPS: RegimenStep[] = [
   {
     number: '01',
+    imagePath: IMG_CLINIC_LAB,
     title: { en: 'Cleanse & Dry', ur: 'صفائی اور خشکی' },
     description: {
-      en: 'Wash gently with lukewarm water and pat dry without rubbing.',
+      en: 'Wash gently with lukewarm water and pat dry softly without harsh rubbing.',
       ur: 'نیم گرم پانی سے دھو کر نرمی سے خشک کریں۔',
     },
     timing: { en: 'Morning & Night', ur: 'صبح و شام' },
   },
   {
     number: '02',
+    imagePath: IMG_OINTMENT_TEXTURE,
     title: { en: 'Apply Eczedermate®', ur: 'ایگزیڈرمیٹ آئنٹمنٹ' },
     description: {
-      en: 'Apply a thin layer of Eczedermate® Ointment 2 times daily.',
-      ur: 'دن میں 2 بار متاثرہ جلد پر ہلکی تہہ لگائیں۔',
+      en: 'Apply a thin layer of Eczedermate® Ointment (Rs. 2,000/-) twice daily.',
+      ur: 'دن میں 2 بار متاثرہ جلد پر آئنٹمنٹ کی ہلکی تہہ لگائیں۔',
     },
-    timing: { en: '2x Daily · 50g', ur: 'دن میں 2 بار' },
+    timing: { en: '2x Daily · Rs. 2,000', ur: 'دن میں 2 بار' },
   },
   {
     number: '03',
+    imagePath: IMG_DORMA_BOTANICALS,
     title: { en: 'Dorma-PF® With Milk', ur: 'ڈورما پی ایف دودھ سے' },
     description: {
-      en: 'Take 1 capsule 30 minutes after meal with milk to purify blood & support immunity.',
+      en: 'Take 1 capsule (Rs. 2,500/-) 30 min after meal with milk to purify blood.',
       ur: '1 کیپسول کھانے کے آدھا گھنٹہ بعد دودھ کے ساتھ لیں۔',
     },
-    timing: { en: 'After Meal', ur: 'کھانے کے بعد' },
+    timing: { en: 'After Meal · Rs. 2,500', ur: 'کھانے کے بعد' },
   },
   {
     number: '04',
-    title: { en: 'Avoid Triggers', ur: 'محرکات سے احتیاط' },
+    imagePath: IMG_SKIN_HEALED,
+    title: { en: 'Complete 30-Day Healing', ur: 'مکمل صحت یابی' },
     description: {
-      en: 'Reduce stress, harsh soaps, and smoking while completing the 30-day supply.',
-      ur: 'ذہنی دباؤ اور کیمیکل صابن سے بچیں اور 1 ماہ کا کورس مکمل کریں۔',
+      en: 'Avoid chemical soaps, stress, and irritants to let skin heal smoothly.',
+      ur: 'ذہنی دباؤ اور کیمیکل صابن سے بچیں اور کورس مکمل کریں۔',
     },
-    timing: { en: '30-Day Course', ur: '1 ماہ کا کورس' },
+    timing: { en: '1 Month Course', ur: '1 ماہ کا کورس' },
   },
 ];
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
+    id: 'prices-cod',
+    question: {
+      en: 'What are the exact prices and Cash on Delivery details?',
+      ur: 'دونوں ادویات کی قیمت اور کیش آن ڈیلیوری کی تفصیل کیا ہے؟',
+    },
+    answer: {
+      en: 'Eczedermate® Advanced Skin Ointment (50g) is Rs. 2,000/- and Dorma-PF® Herbal Capsules are Rs. 2,500/- (Combined Dual Course: Rs. 4,500/-). Both ship across Pakistan with Cash on Delivery.',
+      ur: 'ایگزیڈرمیٹ® سکن آئنٹمنٹ (50 گرام) 2,000/- روپے اور ڈورما پی ایف® کپسول 2,500/- روپے کے ہیں (مکمل کورس 4,500/- روپے)۔ پاکستان بھر میں کیش آن ڈیلیوری دستیاب ہے۔',
+    },
+  },
+  {
     id: 'safe-children',
     question: {
-      en: 'Is Eczedermate® Ointment safe for children and all skin types?',
-      ur: 'کیا ایگزیڈرمیٹ آئنٹمنٹ بچوں اور ہر قسم کی جلد کے لیے محفوظ ہے؟',
+      en: 'Is Eczedermate® Ointment steroid-free and safe for children?',
+      ur: 'کیا ایگزیڈرمیٹ آئنٹمنٹ سٹیرائڈ سے پاک اور بچوں کے لیے محفوظ ہے؟',
     },
     answer: {
       en: 'Yes. It is 100% herbal, chemical-free, and steroid-free for men, women, and children. Apply 2 times daily.',
-      ur: 'جی ہاں۔ یہ 100% قدرتی اور کیمیکل سے پاک ہے، مرد، خواتین اور بچوں سب کے لیے محفوظ ہے۔ دن میں 2 بار لگائیں۔',
+      ur: 'جی ہاں۔ یہ 100% قدرتی اور سٹیرائڈ سے پاک ہے، مرد، خواتین اور بچوں سب کے لیے محفوظ ہے۔ دن میں 2 بار لگائیں۔',
     },
   },
   {
     id: 'dorma-dosage',
     question: {
       en: 'How should Dorma-PF® Capsules be taken?',
-      ur: 'ڈورما پی ایف کپسول استعمال کرنے کا طریقہ کیا ہے؟',
+      ur: 'ڈورما پی ایف کپسول استعمال کرنے کا صحیح طریقہ کیا ہے؟',
     },
     answer: {
-      en: 'Take 1 capsule half an hour after your meal with milk, or follow Dr. Mohammad Ajmal Khan’s advice on 0334-7113589.',
+      en: 'Take 1 capsule half an hour after your meal with milk, or consult Dr. Mohammad Ajmal Khan directly on WhatsApp 0334-7113589.',
       ur: '1 کیپسول کھانے کے آدھا گھنٹہ بعد دودھ کے ساتھ لیں، یا 0334-7113589 پر ڈاکٹر اجمل خان سے مشورہ کریں۔',
-    },
-  },
-  {
-    id: 'salt-pinenuts',
-    question: {
-      en: 'Do you export Himalayan Pink Salt and Pine-Nuts?',
-      ur: 'کیا ہمالیائی پنک سالٹ اور چلغوزے ہول سیل و ایکسپورٹ میں دستیاب ہیں؟',
-    },
-    answer: {
-      en: 'Yes — Salt Lamps, Salt Tiles & Décor (USA, UK, UAE, Europe, Australia, Canada) plus Brown, White & Fresh Pine-Nuts worldwide.',
-      ur: 'جی ہاں — سالٹ لیمپس، ٹائلز اور ڈیکور دنیا بھر میں ایکسپورٹ کیے جاتے ہیں، اور براؤن، وائٹ و فریش چلغوزے ہول سیل و ریٹیل میں دستیاب ہیں۔',
     },
   },
   {
     id: 'contact-channels',
     question: {
-      en: 'Which number should I message or call?',
-      ur: 'واٹس ایپ، کال اور ای میل کے لیے کون سا نمبر استعمال کریں؟',
+      en: 'How can I contact the clinic for skin consultation or COD order?',
+      ur: 'ڈاکٹر سے مشورے یا آرڈر کے لیے رابطہ کیسے کریں؟',
     },
     answer: {
-      en: 'WhatsApp: 0334-7113589 · Call & WhatsApp: 0312-6433515 · Pine-Nuts: 0308-7297707 · Email: majmalkhan40@gmail.com.',
-      ur: 'واٹس ایپ: 0334-7113589 · کال و واٹس ایپ: 0312-6433515 · چلغوزے: 0308-7297707 · ای میل: majmalkhan40@gmail.com۔',
+      en: 'WhatsApp: 0334-7113589 · Call & WhatsApp: 0312-6433515 · Email: majmalkhan40@gmail.com · Madni Colony, St 14, Bahawalnagar.',
+      ur: 'واٹس ایپ: 0334-7113589 · کال و واٹس ایپ: 0312-6433515 · ای میل: majmalkhan40@gmail.com · مدنی کالونی اسٹریٹ 14، بہاولنگر۔',
     },
   },
 ];

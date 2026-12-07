@@ -9,6 +9,7 @@ import {
   MessageCircle,
   Minus,
   PhoneCall,
+  Play,
   PlayCircle,
   Plus,
 } from 'lucide-react';
@@ -41,42 +42,29 @@ export function ProductDetailPage({
   const product = PRODUCTS_CATALOG[productKey];
   const [activeMediaIndex, setActiveMediaIndex] = useState<number>(0);
   const [showVideo, setShowVideo] = useState<boolean>(false);
+  const [videoStarted, setVideoStarted] = useState<boolean>(false);
   const [quantity, setQuantity] = useState(1);
-  const [saltOption, setSaltOption] = useState('Salt Lamps & Home Décor');
-  const [pineNutOption, setPineNutOption] = useState('Fresh Peeled Pine Nuts');
   const isUrdu = lang === 'ur';
 
   useEffect(() => {
     setActiveMediaIndex(0);
     setShowVideo(false);
+    setVideoStarted(false);
     setQuantity(1);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [productKey]);
 
   const currentPhoto = product.gallery[activeMediaIndex] ?? product.gallery[0];
-  const relatedProducts = (Object.keys(PRODUCTS_CATALOG) as ProductKey[]).filter(
-    (k) => k !== productKey
-  );
+  const otherProductKey: ProductKey = productKey === 'ointment' ? 'capsule' : 'ointment';
+  const otherProduct = PRODUCTS_CATALOG[otherProductKey];
+  const unitTotal = quantity * product.pricePkr;
+  const dualCourseTotal = CLINIC_INFO.ointmentPricePkr + CLINIC_INFO.capsulePricePkr;
+
+  const isRealPackagingSlide = activeMediaIndex <= 1 || activeMediaIndex === 3 || activeMediaIndex === 5;
 
   const buildDynamicWhatsAppHref = () => {
-    if (productKey === 'ointment') {
-      const total = quantity * CLINIC_INFO.ointmentPricePkr;
-      return buildWhatsAppLink(
-        `Assalam-o-Alaikum Dr. Mohammad Ajmal Khan, I want to order ${quantity}x Eczedermate® Advanced Ointment (50g) = Rs. ${total.toLocaleString()}/- (COD).`
-      );
-    }
-    if (productKey === 'capsule') {
-      return buildWhatsAppLink(
-        `Assalam-o-Alaikum Dr. Mohammad Ajmal Khan, I want to inquire/order ${quantity} bottle(s) of Dorma-PF® Herbal Capsules.`
-      );
-    }
-    if (productKey === 'salt') {
-      return buildWhatsAppLink(
-        `Assalam-o-Alaikum Dr. Mohammad Ajmal Khan, I want export/supply details for Himalayan Pink Salt — ${saltOption}.`
-      );
-    }
     return buildWhatsAppLink(
-      `Assalam-o-Alaikum Dr. Ajmal Khan, I want today’s rate & availability for ${pineNutOption}.`
+      `Assalam-o-Alaikum Dr. Mohammad Ajmal Khan, I want to order ${quantity}x ${product.name.en} = Rs. ${unitTotal.toLocaleString()}/- (Cash on Delivery).`
     );
   };
 
@@ -99,11 +87,11 @@ export function ProductDetailPage({
               ) : (
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               )}
-              <span>{lang === 'en' ? 'Back to Home' : 'واپس ہوم پیج'}</span>
+              <span>{lang === 'en' ? 'Back to Store' : 'واپس ہوم پیج'}</span>
             </button>
 
             <div className="hidden items-center gap-2 text-xs text-[#4A5D70] sm:flex">
-              <span>{lang === 'en' ? 'Products' : 'پروڈکٹس'}</span>
+              <span>{lang === 'en' ? 'Skin Care Medicines' : 'جلدی ادویات'}</span>
               <span aria-hidden="true">/</span>
               <span className="font-semibold text-[#0B2C52]">{product.name[lang]}</span>
             </div>
@@ -118,7 +106,9 @@ export function ProductDetailPage({
               type="button"
               onClick={() => onChangeLang('en')}
               className={`min-h-[34px] rounded-md px-3 py-1 text-xs font-semibold transition-colors ${
-                lang === 'en' ? 'bg-white text-[#0B2C52] shadow-xs' : 'text-[#4A5D70]'
+                lang === 'en'
+                  ? 'bg-gradient-to-r from-[#0B2C52] to-[#1D6FE8] text-white shadow-xs'
+                  : 'text-[#4A5D70]'
               }`}
             >
               English
@@ -127,7 +117,9 @@ export function ProductDetailPage({
               type="button"
               onClick={() => onChangeLang('ur')}
               className={`min-h-[34px] rounded-md px-3 py-1 text-xs font-semibold transition-colors ${
-                lang === 'ur' ? 'bg-white text-[#0B2C52] shadow-xs' : 'text-[#4A5D70]'
+                lang === 'ur'
+                  ? 'bg-gradient-to-r from-[#0B2C52] to-[#1D6FE8] text-white shadow-xs'
+                  : 'text-[#4A5D70]'
               }`}
             >
               اردو
@@ -136,9 +128,9 @@ export function ProductDetailPage({
         </div>
       </div>
 
-      {/* Quick Product Page Switcher */}
+      {/* Quick Medicine Page Switcher */}
       <div className="border-b border-[#DCE7F3] bg-gradient-to-r from-[#EEF9F1] via-white to-[#EFF6FD]">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-4 py-3 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
           {(Object.keys(PRODUCTS_CATALOG) as ProductKey[]).map((key) => {
             const p = PRODUCTS_CATALOG[key];
             const isActive = key === productKey;
@@ -147,13 +139,13 @@ export function ProductDetailPage({
                 key={key}
                 type="button"
                 onClick={() => onSelectProductPage(key)}
-                className={`min-h-[36px] rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+                className={`min-h-[38px] rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                   isActive
-                    ? 'bg-gradient-to-r from-[#0B2C52] to-[#1D6FE8] text-white'
+                    ? 'bg-gradient-to-r from-[#0B2C52] to-[#1D6FE8] text-white shadow-xs'
                     : 'border border-[#DCE5DF] bg-white text-[#4A5D70] hover:text-[#0B2C52]'
                 }`}
               >
-                {p.name[lang]}
+                {p.name[lang]} · {p.priceLabel[lang]}
               </button>
             );
           })}
@@ -171,18 +163,41 @@ export function ProductDetailPage({
         >
           {/* Left Column: Multi-Image + Tall Portrait Video Gallery */}
           <div className="space-y-4 lg:sticky lg:top-28 lg:col-span-6">
-            <div className="overflow-hidden rounded-2xl border border-[#DCE5DF] bg-white">
+            <div className="overflow-hidden rounded-2xl border border-[#CFE0F2] bg-white shadow-xs">
               {showVideo ? (
                 <div className="flex justify-center bg-[#071D38]">
-                  <div className="aspect-[9/16] w-full max-w-[340px]">
-                    <video
-                      key={product.videoUrl}
-                      src={product.videoUrl}
-                      controls
-                      playsInline
-                      preload="metadata"
-                      className="h-full w-full object-contain"
-                    />
+                  <div className="relative aspect-[9/16] w-full max-w-[340px]">
+                    {!videoStarted ? (
+                      <button
+                        type="button"
+                        onClick={() => setVideoStarted(true)}
+                        aria-label={`Play ${product.name[lang]} video`}
+                        className="group relative block h-full w-full overflow-hidden"
+                      >
+                        <ResilientImage
+                          src={product.videoPoster}
+                          alt={product.name[lang]}
+                          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                        />
+                        <div className="absolute inset-0 bg-[#071D38]/30" />
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-white/95 shadow-lg ring-4 ring-white/30 transition-transform group-hover:scale-110">
+                            <Play className="ml-0.5 h-7 w-7 fill-[#2F6F1A] text-[#2F6F1A]" />
+                          </span>
+                        </div>
+                      </button>
+                    ) : (
+                      <video
+                        key={product.videoUrl}
+                        src={product.videoUrl}
+                        poster={product.videoPoster}
+                        controls
+                        autoPlay
+                        playsInline
+                        preload="metadata"
+                        className="h-full w-full object-contain"
+                      />
+                    )}
                   </div>
                 </div>
               ) : (
@@ -191,11 +206,7 @@ export function ProductDetailPage({
                     src={currentPhoto.src}
                     alt={currentPhoto.alt}
                     className={`h-full w-full ${
-                      productKey === 'salt' || productKey === 'pinenuts'
-                        ? activeMediaIndex === 0
-                          ? 'object-cover'
-                          : 'object-contain bg-white p-2'
-                        : 'object-contain bg-[#F7FAF8] p-2'
+                      isRealPackagingSlide ? 'object-contain p-3' : 'object-cover'
                     }`}
                     fallbackTitle={product.name[lang]}
                   />
@@ -203,7 +214,7 @@ export function ProductDetailPage({
               )}
             </div>
 
-            {/* Thumbnail Strip (Photos + Product Video Toggle) */}
+            {/* Rich Thumbnail Strip (6 Photos + Video Thumbnail Poster) */}
             <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4">
               {product.gallery.map((photo, idx) => (
                 <button
@@ -211,19 +222,20 @@ export function ProductDetailPage({
                   type="button"
                   onClick={() => {
                     setShowVideo(false);
+                    setVideoStarted(false);
                     setActiveMediaIndex(idx);
                   }}
                   className={`overflow-hidden rounded-xl border bg-white p-1.5 text-start transition-colors ${
                     !showVideo && activeMediaIndex === idx
                       ? 'border-[#2F6F1A] ring-1 ring-[#2F6F1A]'
-                      : 'border-[#DCE5DF] hover:border-[#9EB8A6]'
+                      : 'border-[#DCE5DF] hover:border-[#7BB0EC]'
                   }`}
                 >
                   <div className="aspect-4/3 w-full overflow-hidden rounded-lg bg-[#F7FAF8]">
                     <ResilientImage
                       src={photo.src}
                       alt={photo.alt}
-                      className="h-full w-full object-contain"
+                      className="h-full w-full object-cover"
                     />
                   </div>
                   <p className="mt-1 truncate text-center text-[11px] font-semibold text-[#0B2C52]">
@@ -234,17 +246,27 @@ export function ProductDetailPage({
 
               <button
                 type="button"
-                onClick={() => setShowVideo(true)}
-                className={`flex flex-col items-center justify-center overflow-hidden rounded-xl border bg-white p-1.5 transition-colors ${
+                onClick={() => {
+                  setShowVideo(true);
+                  setVideoStarted(false);
+                }}
+                className={`overflow-hidden rounded-xl border bg-white p-1.5 transition-colors ${
                   showVideo
                     ? 'border-[#2F6F1A] ring-1 ring-[#2F6F1A]'
-                    : 'border-[#DCE5DF] hover:border-[#9EB8A6]'
+                    : 'border-[#DCE5DF] hover:border-[#7BB0EC]'
                 }`}
               >
-                <div className="flex aspect-4/3 w-full items-center justify-center rounded-lg bg-[#F5F8F6] text-[#2F6F1A]">
-                  <PlayCircle className="h-7 w-7" aria-hidden="true" />
+                <div className="relative aspect-4/3 w-full overflow-hidden rounded-lg bg-[#071D38]">
+                  <ResilientImage
+                    src={product.videoPoster}
+                    alt="Medicine Video Thumbnail"
+                    className="h-full w-full object-cover"
+                  />
+                  <span className="absolute inset-0 flex items-center justify-center bg-[#071D38]/30">
+                    <PlayCircle className="h-6 w-6 text-white" aria-hidden="true" />
+                  </span>
                 </div>
-                <p className="mt-1 truncate text-center text-[11px] font-semibold text-[#0B2C52]">
+                <p className="mt-1 truncate text-center text-[11px] font-semibold text-[#2F6F1A]">
                   {lang === 'en' ? 'Watch Video' : 'ویڈیو دیکھیں'}
                 </p>
               </button>
@@ -252,9 +274,9 @@ export function ProductDetailPage({
           </div>
 
           {/* Right Column: Contiguous Purchase & Specification Module */}
-          <div className="space-y-6 rounded-2xl border border-[#DCE5DF] bg-white p-6 sm:p-8 lg:col-span-6">
+          <div className="space-y-6 rounded-2xl border border-[#CFE0F2] bg-white p-6 shadow-xs sm:p-8 lg:col-span-6">
             <div>
-              <p className="text-xs font-semibold text-[#2F6F1A]">{product.code}</p>
+              <p className="text-xs font-semibold text-[#1D6FE8]">{product.code}</p>
               <h1
                 className="mt-2 font-display text-2xl font-semibold tracking-tight text-[#0A2540] sm:text-3xl"
                 style={{ textWrap: 'balance' }}
@@ -265,8 +287,8 @@ export function ProductDetailPage({
                 {product.subtitle[lang]}
               </p>
 
-              <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2 border-y border-[#E3EBE6] py-4">
-                <span className="font-display text-2xl font-bold text-[#2F6F1A] tabular-nums">
+              <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2 border-y border-[#DCE7F3] py-4">
+                <span className="font-display text-3xl font-bold text-[#2F6F1A] tabular-nums">
                   {product.priceLabel[lang]}
                 </span>
                 <span className="text-xs font-semibold text-[#0B2C52]">
@@ -289,90 +311,40 @@ export function ProductDetailPage({
               ))}
             </ul>
 
-            {/* Product Option Selector */}
-            <div className="rounded-xl border border-[#DCE5DF] bg-[#FAFDFB] p-4">
-              {(productKey === 'ointment' || productKey === 'capsule') && (
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                  <div>
-                    <p className="text-xs font-semibold text-[#0B2C52]">
-                      {lang === 'en' ? 'Quantity' : 'مقدار'}
-                    </p>
-                    {productKey === 'ointment' && (
-                      <p className="mt-0.5 text-xs font-semibold text-[#2F6F1A] tabular-nums">
-                        {lang === 'en' ? 'Total: ' : 'کل رقم: '}Rs.{' '}
-                        {(quantity * CLINIC_INFO.ointmentPricePkr).toLocaleString()}/-
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="inline-flex items-center rounded-lg border border-[#DCE5DF] bg-white">
-                    <button
-                      type="button"
-                      onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                      aria-label="Decrease quantity"
-                      className="flex h-10 w-10 items-center justify-center text-[#0B2C52] hover:bg-[#F5F8F6]"
-                    >
-                      <Minus className="h-4 w-4" />
-                    </button>
-                    <span className="w-10 text-center text-sm font-bold text-[#0B2C52] tabular-nums">
-                      {quantity}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setQuantity((q) => Math.min(10, q + 1))}
-                      aria-label="Increase quantity"
-                      className="flex h-10 w-10 items-center justify-center text-[#0B2C52] hover:bg-[#F5F8F6]"
-                    >
-                      <Plus className="h-4 w-4" />
-                    </button>
-                  </div>
-                </div>
-              )}
-
-              {productKey === 'salt' && (
+            {/* Live Quantity + Rupees Price Calculator */}
+            <div className="rounded-xl border border-[#C6DEC9] bg-gradient-to-r from-[#ECF9F0] to-[#EFF6FD] p-4">
+              <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <label
-                    htmlFor="pdp-salt-opt"
-                    className="mb-1.5 block text-xs font-semibold text-[#0B2C52]"
-                  >
-                    {lang === 'en' ? 'Select Himalayan Salt Item' : 'مطلوبہ آئٹم منتخب کریں'}
-                  </label>
-                  <select
-                    id="pdp-salt-opt"
-                    value={saltOption}
-                    onChange={(e) => setSaltOption(e.target.value)}
-                    className="min-h-[42px] w-full rounded-lg border border-[#DCE5DF] bg-white px-3 text-sm text-[#0A2540]"
-                  >
-                    <option value="Salt Lamps & Home Décor">Salt Lamps &amp; Home Décor</option>
-                    <option value="Himalayan Salt Tiles">Himalayan Salt Tiles</option>
-                    <option value="Bulk Export Shipment (Mixed)">
-                      Bulk Export Shipment (Mixed)
-                    </option>
-                  </select>
+                  <p className="text-xs font-semibold text-[#0B2C52]">
+                    {lang === 'en' ? 'Select Quantity (COD)' : 'مقدار منتخب کریں (COD)'}
+                  </p>
+                  <p className="mt-0.5 text-sm font-bold text-[#2F6F1A] tabular-nums">
+                    {lang === 'en' ? 'Total: ' : 'کل رقم: '}Rs. {unitTotal.toLocaleString()}/-
+                  </p>
                 </div>
-              )}
 
-              {productKey === 'pinenuts' && (
-                <div>
-                  <label
-                    htmlFor="pdp-pinenut-opt"
-                    className="mb-1.5 block text-xs font-semibold text-[#0B2C52]"
+                <div className="inline-flex items-center rounded-lg border border-[#C7DCF2] bg-white">
+                  <button
+                    type="button"
+                    onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                    aria-label="Decrease quantity"
+                    className="flex h-10 w-10 items-center justify-center text-[#0B2C52] hover:bg-[#EFF6FD]"
                   >
-                    {lang === 'en' ? 'Select Pine-Nut Variety' : 'چلغوزے کی قسم منتخب کریں'}
-                  </label>
-                  <select
-                    id="pdp-pinenut-opt"
-                    value={pineNutOption}
-                    onChange={(e) => setPineNutOption(e.target.value)}
-                    className="min-h-[42px] w-full rounded-lg border border-[#DCE5DF] bg-white px-3 text-sm text-[#0A2540]"
+                    <Minus className="h-4 w-4" />
+                  </button>
+                  <span className="w-10 text-center text-sm font-bold text-[#0B2C52] tabular-nums">
+                    {quantity}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setQuantity((q) => Math.min(10, q + 1))}
+                    aria-label="Increase quantity"
+                    className="flex h-10 w-10 items-center justify-center text-[#0B2C52] hover:bg-[#EFF6FD]"
                   >
-                    <option value="Fresh Peeled Pine Nuts">Fresh Peeled Pine Nuts</option>
-                    <option value="Brown Pine Nuts">Brown Pine Nuts</option>
-                    <option value="White Pine Nuts">White Pine Nuts</option>
-                    <option value="Wholesale Assortment">Wholesale Assortment</option>
-                  </select>
+                    <Plus className="h-4 w-4" />
+                  </button>
                 </div>
-              )}
+              </div>
             </div>
 
             {/* Direct Action CTAs */}
@@ -381,13 +353,13 @@ export function ProductDetailPage({
                 href={buildDynamicWhatsAppHref()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-[#2F6F1A] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#255A14]"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#2F6F1A] to-[#23934B] px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-95"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 <span>
                   {lang === 'en'
-                    ? 'Order on WhatsApp (0334-7113589)'
-                    : 'واٹس ایپ پر آرڈر کریں (0334-7113589)'}
+                    ? `Order ${quantity}x on WhatsApp (Rs. ${unitTotal.toLocaleString()}/-)`
+                    : `واٹس ایپ پر آرڈر کریں (${unitTotal.toLocaleString()}/- روپے)`}
                 </span>
               </a>
 
@@ -395,23 +367,23 @@ export function ProductDetailPage({
                 <button
                   type="button"
                   onClick={() => onOrderProduct(productKey, quantity)}
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#0B2C52] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#071D38]"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-gradient-to-r from-[#0B2C52] to-[#1D6FE8] px-4 py-2.5 text-xs font-semibold text-white transition-opacity hover:opacity-95"
                 >
-                  {lang === 'en' ? 'Fill COD / Export Form' : 'آرڈر فارم پُر کریں'}
+                  {lang === 'en' ? 'Fill COD Order Form' : 'کیش آن ڈیلیوری فارم پُر کریں'}
                 </button>
 
                 <a
                   href={CLINIC_INFO.callTelHref}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#DCE5DF] bg-white px-4 py-2.5 text-xs font-semibold text-[#0B2C52] transition-colors hover:bg-[#F5F8F6] tabular-nums"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#C7DCF2] bg-white px-4 py-2.5 text-xs font-semibold text-[#0B2C52] transition-colors hover:bg-[#EFF6FD] tabular-nums"
                 >
-                  <PhoneCall className="h-3.5 w-3.5" aria-hidden="true" />
+                  <PhoneCall className="h-3.5 w-3.5 text-[#1D6FE8]" aria-hidden="true" />
                   <span dir="ltr">{CLINIC_INFO.callSecondaryDisplay}</span>
                 </a>
               </div>
             </div>
 
             {/* Direct Contact Strip */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E3EBE6] pt-4 text-xs text-[#4A5D70]">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#DCE7F3] pt-4 text-xs text-[#4A5D70]">
               <span className="inline-flex items-center gap-1.5">
                 <MapPin className="h-3.5 w-3.5 text-[#2F6F1A]" aria-hidden="true" />
                 <span>{CLINIC_INFO.address[lang]}</span>
@@ -421,20 +393,98 @@ export function ProductDetailPage({
                 dir="ltr"
                 className="inline-flex items-center gap-1.5 font-semibold text-[#0B2C52] hover:underline"
               >
-                <Mail className="h-3.5 w-3.5 text-[#2F6F1A]" aria-hidden="true" />
+                <Mail className="h-3.5 w-3.5 text-[#1D6FE8]" aria-hidden="true" />
                 <span>{CLINIC_INFO.email}</span>
               </a>
             </div>
           </div>
         </motion.div>
 
-        {/* Detailed Specifications & Usage Protocol */}
-        <div className="mt-14 grid grid-cols-1 gap-8 border-t border-[#E3EBE6] pt-12 lg:grid-cols-12">
-          <div className="rounded-2xl border border-[#DCE5DF] bg-white p-6 sm:p-8 lg:col-span-6">
-            <h2 className="font-display text-xl font-semibold text-[#0B2C52]">
-              {lang === 'en' ? 'Specifications' : 'پروڈکٹ کی تفصیلات'}
+        {/* Rich Clinical Conditions Visual Gallery on Product Page */}
+        <div className="mt-14 border-t border-[#DCE7F3] pt-12">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold text-[#1D6FE8]">
+              {lang === 'en' ? 'Clinical Skin Conditions Visual Guide' : 'جلدی امراض کی تصویری رہنمائی'}
+            </p>
+            <h2 className="mt-1 font-display text-2xl font-semibold text-[#0B2C52]">
+              {lang === 'en'
+                ? 'Skin Disorders Treated by This Medicine'
+                : 'اس دوا سے ٹھیک ہونے والے جلدی امراض'}
             </h2>
-            <dl className="mt-5 divide-y divide-[#E3EBE6]">
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {product.conditionVisuals.map((item) => (
+              <div
+                key={item.id}
+                className="overflow-hidden rounded-2xl border border-[#CFE0F2] bg-white shadow-xs"
+              >
+                <div className="aspect-4/3 w-full overflow-hidden border-b border-[#DCE7F3] bg-[#F5F8F6]">
+                  <ResilientImage
+                    src={item.src}
+                    alt={item.title[lang]}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div className="p-4">
+                  <h3 className="font-display text-base font-semibold text-[#0B2C52]">
+                    {item.title[lang]}
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-[#425466]">
+                    {item.caption[lang]}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Rich Botanical Formulation & Recovery Gallery */}
+        <div className="mt-14 border-t border-[#DCE7F3] pt-12">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold text-[#2F6F1A]">
+              {lang === 'en' ? 'Formulation & Daily Care Visuals' : 'قدرتی اجزاء اور روزانہ استعمال'}
+            </p>
+            <h2 className="mt-1 font-display text-2xl font-semibold text-[#0B2C52]">
+              {lang === 'en'
+                ? 'Herbal Quality & Recovery Process'
+                : 'خالص ہربل تیاری اور صحت یابی'}
+            </h2>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {product.careVisuals.map((card) => (
+              <div
+                key={card.id}
+                className="overflow-hidden rounded-2xl border border-[#C6DEC9] bg-gradient-to-b from-white to-[#F4FAF6] shadow-xs"
+              >
+                <div className="aspect-4/3 w-full overflow-hidden border-b border-[#DCE7F3] bg-white">
+                  <ResilientImage
+                    src={card.src}
+                    alt={card.title[lang]}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div className="p-5">
+                  <h3 className="font-display text-lg font-semibold text-[#0B2C52]">
+                    {card.title[lang]}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#425466]">
+                    {card.caption[lang]}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Detailed Specifications & Usage Protocol */}
+        <div className="mt-14 grid grid-cols-1 gap-8 border-t border-[#DCE7F3] pt-12 lg:grid-cols-12">
+          <div className="rounded-2xl border border-[#CFE0F2] bg-white p-6 sm:p-8 lg:col-span-6">
+            <h2 className="font-display text-xl font-semibold text-[#0B2C52]">
+              {lang === 'en' ? 'Medicine Specifications' : 'دوا کی تفصیلات'}
+            </h2>
+            <dl className="mt-5 divide-y divide-[#DCE7F3]">
               {product.specs.map((row, idx) => (
                 <div key={idx} className="flex flex-wrap items-baseline justify-between gap-2 py-3">
                   <dt className="text-xs font-semibold text-[#4A5D70]">{row.label[lang]}</dt>
@@ -446,20 +496,14 @@ export function ProductDetailPage({
             </dl>
           </div>
 
-          <div className="rounded-2xl border border-[#DCE5DF] bg-white p-6 sm:p-8 lg:col-span-6">
+          <div className="rounded-2xl border border-[#C6DEC9] bg-white p-6 sm:p-8 lg:col-span-6">
             <h2 className="font-display text-xl font-semibold text-[#0B2C52]">
-              {productKey === 'ointment' || productKey === 'capsule'
-                ? lang === 'en'
-                  ? 'Usage Guide'
-                  : 'استعمال کا طریقہ'
-                : lang === 'en'
-                ? 'Supply & Export'
-                : 'آرڈر اور سپلائی'}
+              {lang === 'en' ? 'Usage & Dosage Protocol' : 'استعمال کا طریقہ'}
             </h2>
             <ol className="mt-5 space-y-4">
               {product.usageSteps.map((step, idx) => (
                 <li key={idx} className="flex items-start gap-3">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#F5F8F6] font-display text-xs font-bold text-[#2F6F1A] tabular-nums">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#ECF9F0] font-display text-xs font-bold text-[#2F6F1A] tabular-nums">
                     0{idx + 1}
                   </span>
                   <p className="text-sm leading-relaxed text-[#425466]">{step[lang]}</p>
@@ -469,44 +513,41 @@ export function ProductDetailPage({
           </div>
         </div>
 
-        {/* Explore Other Products */}
-        <div className="mt-14 border-t border-[#E3EBE6] pt-12">
+        {/* Companion Medicine Cross-Sell Banner */}
+        <div className="mt-14 border-t border-[#DCE7F3] pt-12">
           <h2 className="font-display text-xl font-semibold text-[#0B2C52]">
-            {lang === 'en' ? 'Other Products' : 'دیگر پروڈکٹس دیکھیں'}
+            {lang === 'en' ? 'Companion Herbal Medicine' : 'مکمل علاج کے لیے دوسری دوا'}
           </h2>
-          <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-3">
-            {relatedProducts.map((key) => {
-              const rel = PRODUCTS_CATALOG[key];
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => onSelectProductPage(key)}
-                  className="flex flex-col overflow-hidden rounded-2xl border border-[#DCE5DF] bg-white text-start transition-transform duration-150 hover:-translate-y-0.5"
-                >
-                  <div className="aspect-4/3 w-full overflow-hidden border-b border-[#E3EBE6] bg-[#F7FAF8]">
-                    <ResilientImage
-                      src={rel.primaryImage}
-                      alt={rel.name[lang]}
-                      className={`h-full w-full ${
-                        key === 'salt' || key === 'pinenuts'
-                          ? 'object-cover'
-                          : 'object-contain p-2'
-                      }`}
-                    />
-                  </div>
-                  <div className="p-4">
-                    <p className="text-xs font-semibold text-[#2F6F1A]">
-                      {rel.priceLabel[lang]}
-                    </p>
-                    <h3 className="mt-1 font-display text-base font-semibold text-[#0B2C52]">
-                      {rel.name[lang]}
-                    </h3>
-                    <p className="mt-1 text-xs text-[#4A5D70]">{rel.packDetails[lang]}</p>
-                  </div>
-                </button>
-              );
-            })}
+          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-12">
+            <button
+              type="button"
+              onClick={() => onSelectProductPage(otherProductKey)}
+              className="flex flex-col overflow-hidden rounded-2xl border border-[#CFE0F2] bg-white text-start transition-transform duration-150 hover:-translate-y-0.5 sm:flex-row md:col-span-12"
+            >
+              <div className="aspect-4/3 w-full shrink-0 overflow-hidden border-b border-[#DCE7F3] bg-[#F7FAF8] sm:w-64 sm:border-e sm:border-b-0">
+                <ResilientImage
+                  src={otherProduct.primaryImage}
+                  alt={otherProduct.name[lang]}
+                  className="h-full w-full object-contain p-3"
+                />
+              </div>
+              <div className="flex flex-1 flex-col justify-center p-6">
+                <p className="text-xs font-semibold text-[#2F6F1A]">
+                  {otherProduct.priceLabel[lang]} · {otherProduct.packDetails[lang]}
+                </p>
+                <h3 className="mt-1 font-display text-xl font-semibold text-[#0B2C52]">
+                  {otherProduct.name[lang]}
+                </h3>
+                <p className="mt-2 max-w-2xl text-sm text-[#425466]">
+                  {otherProduct.description[lang]}
+                </p>
+                <p className="mt-3 text-xs font-semibold text-[#1D6FE8] tabular-nums">
+                  {lang === 'en'
+                    ? `Pair both medicines together = Rs. ${dualCourseTotal.toLocaleString()}/- COD`
+                    : `دونوں ادویات ایک ساتھ = کل ${dualCourseTotal.toLocaleString()}/- روپے`}
+                </p>
+              </div>
+            </button>
           </div>
         </div>
       </div>

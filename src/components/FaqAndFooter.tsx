@@ -83,7 +83,7 @@ export function FaqAndFooter({
         </section>
       )}
 
-      {/* Pure White Footer matching the white logo canvas */}
+      {/* Pure White Footer for Eczedermate Skin Care Store */}
       <footer
         className="relative bg-white text-[#0A2540]"
         dir={isUrdu ? 'rtl' : 'ltr'}
@@ -94,18 +94,18 @@ export function FaqAndFooter({
         />
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 border-b border-[#E3EBE6] pb-10 md:grid-cols-12">
-            <div className="md:col-span-4">
+            <div className="md:col-span-5">
               <div className="flex items-center gap-4">
                 <div className="h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-[#E3EBE6] bg-white p-1">
                   <ResilientImage
                     src={logoImg}
-                    alt="Eczedermate Official Logo"
+                    alt="Eczedermate Skin Care Official Logo"
                     className="h-full w-full object-contain"
                   />
                 </div>
                 <div>
                   <p className="font-display text-xl font-bold tracking-tight text-[#0B2C52]">
-                    {CLINIC_INFO.brandName}®
+                    {CLINIC_INFO.brandName}
                   </p>
                   <p className="mt-0.5 text-sm font-medium text-[#2F6F1A]">
                     {CLINIC_INFO.practitioner[lang]}
@@ -117,9 +117,9 @@ export function FaqAndFooter({
               </p>
             </div>
 
-            <div className="md:col-span-4">
+            <div className="md:col-span-3">
               <p className="text-xs font-semibold text-[#4A5D70]">
-                {lang === 'en' ? 'Product Pages & Navigation' : 'پروڈکٹ پیجز اور لنکس'}
+                {lang === 'en' ? 'Herbal Medicines' : 'جلدی ادویات'}
               </p>
               <ul className="mt-3 space-y-2 text-sm">
                 {(Object.keys(PRODUCTS_CATALOG) as ProductKey[]).map((key) => (
@@ -129,10 +129,19 @@ export function FaqAndFooter({
                       onClick={() => onOpenProductPage(key)}
                       className="text-start text-[#0B2C52] hover:text-[#2F6F1A] hover:underline"
                     >
-                      {PRODUCTS_CATALOG[key].name[lang]}
+                      {PRODUCTS_CATALOG[key].name[lang]} ({PRODUCTS_CATALOG[key].priceLabel[lang]})
                     </button>
                   </li>
                 ))}
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => onNavigateHome('conditions')}
+                    className="text-start text-[#0B2C52] hover:text-[#2F6F1A] hover:underline"
+                  >
+                    {UI_COPY.nav.conditions[lang]}
+                  </button>
+                </li>
                 <li>
                   <button
                     type="button"
@@ -147,7 +156,7 @@ export function FaqAndFooter({
 
             <div className="md:col-span-4">
               <p className="text-xs font-semibold text-[#4A5D70]">
-                {lang === 'en' ? 'Direct Contact & Export Desk' : 'براہ راست رابطہ اور ایکسپورٹ'}
+                {lang === 'en' ? 'Clinic Contact & Consultation' : 'کلینک رابطہ و مشورہ'}
               </p>
               <div className="mt-3 space-y-2 text-sm tabular-nums">
                 <p>
@@ -156,7 +165,7 @@ export function FaqAndFooter({
                   </span>
                   <a
                     href={buildWhatsAppLink(
-                      'Assalam-o-Alaikum Dr. Mohammad Ajmal Khan, I want to inquire about your products.'
+                      'Assalam-o-Alaikum Dr. Mohammad Ajmal Khan, I want skin care consultation/order.'
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -180,20 +189,6 @@ export function FaqAndFooter({
                 </p>
                 <p>
                   <span className="text-[#4A5D70]">
-                    {lang === 'en' ? 'Pine-Nuts Desk: ' : 'چلغوزہ ڈیسک: '}
-                  </span>
-                  <a
-                    href={`https://wa.me/${CLINIC_INFO.pineNutLineRaw}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    dir="ltr"
-                    className="font-semibold text-[#0B2C52] hover:underline"
-                  >
-                    {CLINIC_INFO.pineNutLineDisplay}
-                  </a>
-                </p>
-                <p>
-                  <span className="text-[#4A5D70]">
                     {lang === 'en' ? 'Email: ' : 'ای میل: '}
                   </span>
                   <a
@@ -210,7 +205,7 @@ export function FaqAndFooter({
 
           <div className="mt-6 flex flex-col items-center justify-between gap-3 text-xs text-[#4A5D70] sm:flex-row">
             <p>
-              © {new Date().getFullYear()} {CLINIC_INFO.brandName}® · {CLINIC_INFO.practitioner.en}
+              © {new Date().getFullYear()} {CLINIC_INFO.brandName} · {CLINIC_INFO.practitioner.en}
             </p>
             <p>{CLINIC_INFO.tagline[lang]}</p>
           </div>
