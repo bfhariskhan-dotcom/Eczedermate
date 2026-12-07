@@ -2,7 +2,12 @@ import { useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import {
+  CHALLENGE_HEADLINES,
+  DORMA_ORAL_PROTOCOL,
+  ECZEMA_FIVE_TYPES,
+  IMG_DORMA_BOTANICALS,
   Language,
+  PSORIASIS_FIVE_TYPES,
   REGIMEN_STEPS,
   SKIN_CONDITIONS,
   SkinConditionItem,
@@ -35,17 +40,165 @@ export function ConditionsAndRegimen({
 
   return (
     <>
-      {/* Section 3: Targeted Skin Diseases Explorer with Clinical Photography */}
+      {/* Section 3: Dedicated Separate Psoriasis (5 Types) + Eczema (5 Types) + Oral Dorma-PF Guide + All Diseases */}
       <section
         id="conditions"
         className="border-b border-[#DCE7F3] bg-gradient-to-b from-[#EFF6FD] via-white to-[#F2FAF4] py-14 lg:py-20"
         dir={isUrdu ? 'rtl' : 'ltr'}
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 border-b border-[#DCE7F3] pb-8 lg:flex-row lg:items-end">
+          {/* Challenge Focus Callout Banner (Voice 3) */}
+          <div className="mb-12 rounded-2xl border border-[#C6DEC9] bg-gradient-to-r from-[#ECF9F0] via-white to-[#EFF6FD] p-6 sm:p-8">
+            <p className="text-xs font-semibold tracking-wide text-[#1D6FE8]">
+              {CHALLENGE_HEADLINES.introBanner.badge[lang]}
+            </p>
+            <p className="mt-2 font-display text-lg font-semibold leading-relaxed text-[#0B2C52] sm:text-xl">
+              {CHALLENGE_HEADLINES.introBanner.text[lang]}
+            </p>
+          </div>
+
+          {/* SEPARATE HEADLINE 1: PSORIASIS (5 CLINICAL TYPES WITH PHOTOS + SIDE TEXT) */}
+          <div className="border-b border-[#DCE7F3] pb-12">
+            <div className="max-w-3xl">
+              <p className="text-xs font-semibold tracking-wide text-[#1D6FE8]">
+                {CHALLENGE_HEADLINES.psoriasis.eyebrow[lang]}
+              </p>
+              <h2
+                className="mt-2 font-display text-2xl font-semibold tracking-tight text-[#0A2540] sm:text-3xl"
+                style={{ textWrap: 'balance' }}
+              >
+                {CHALLENGE_HEADLINES.psoriasis.title[lang]}
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-[#425466] sm:text-base">
+                {CHALLENGE_HEADLINES.psoriasis.subtitle[lang]}
+              </p>
+            </div>
+
+            <div className="mt-7 grid grid-cols-1 gap-4 md:grid-cols-2">
+              {PSORIASIS_FIVE_TYPES.map((item) => (
+                <article
+                  key={item.id}
+                  className="flex flex-col overflow-hidden rounded-2xl border border-[#CFE0F2] bg-white shadow-xs sm:flex-row"
+                >
+                  <div className="aspect-4/3 w-full shrink-0 overflow-hidden border-b border-[#DCE7F3] bg-[#F5F8F6] sm:aspect-auto sm:w-44 sm:border-e sm:border-b-0">
+                    <ResilientImage
+                      src={item.src}
+                      alt={item.name[lang]}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
+                    <div>
+                      <h3 className="font-display text-base font-semibold text-[#0B2C52]">
+                        {item.name[lang]}
+                      </h3>
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#425466]">
+                        {item.summary[lang]}
+                      </p>
+                    </div>
+                    <p className="mt-3 border-t border-[#E3EBE6] pt-2.5 text-[11px] font-semibold text-[#2F6F1A]">
+                      {item.medicineNote[lang]}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          {/* SEPARATE HEADLINE 2: ECZEMA (5 CLINICAL TYPES WITH PHOTOS + SIDE TEXT) */}
+          <div className="mt-12 border-b border-[#DCE7F3] pb-12">
+            <div className="max-w-3xl">
+              <p className="text-xs font-semibold tracking-wide text-[#2F6F1A]">
+                {CHALLENGE_HEADLINES.eczema.eyebrow[lang]}
+              </p>
+              <h2
+                className="mt-2 font-display text-2xl font-semibold tracking-tight text-[#0A2540] sm:text-3xl"
+                style={{ textWrap: 'balance' }}
+              >
+                {CHALLENGE_HEADLINES.eczema.title[lang]}
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-[#425466] sm:text-base">
+                {CHALLENGE_HEADLINES.eczema.subtitle[lang]}
+              </p>
+            </div>
+
+            <div className="mt-7 grid grid-cols-1 gap-4 md:grid-cols-2">
+              {ECZEMA_FIVE_TYPES.map((item) => (
+                <article
+                  key={item.id}
+                  className="flex flex-col overflow-hidden rounded-2xl border border-[#C6DEC9] bg-white shadow-xs sm:flex-row"
+                >
+                  <div className="aspect-4/3 w-full shrink-0 overflow-hidden border-b border-[#DCE7F3] bg-[#F5F8F6] sm:aspect-auto sm:w-44 sm:border-e sm:border-b-0">
+                    <ResilientImage
+                      src={item.src}
+                      alt={item.name[lang]}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
+                    <div>
+                      <h3 className="font-display text-base font-semibold text-[#0B2C52]">
+                        {item.name[lang]}
+                      </h3>
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#425466]">
+                        {item.summary[lang]}
+                      </p>
+                    </div>
+                    <p className="mt-3 border-t border-[#E3EBE6] pt-2.5 text-[11px] font-semibold text-[#1D6FE8]">
+                      {item.medicineNote[lang]}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          {/* DEDICATED ORAL CAPSULE GUIDE (Voice 1: Why Dorma-PF Oral Medicine Matters in Psoriasis & Eczema) */}
+          <div className="mt-12 rounded-2xl border border-[#CFE0F2] bg-white p-6 shadow-xs sm:p-8">
+            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+              <div className="overflow-hidden rounded-xl border border-[#DCE7F3] bg-[#FAFDFB] lg:col-span-4">
+                <div className="aspect-4/3 w-full">
+                  <ResilientImage
+                    src={IMG_DORMA_BOTANICALS}
+                    alt={DORMA_ORAL_PROTOCOL.title[lang]}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              </div>
+
+              <div className="lg:col-span-8">
+                <p className="text-xs font-semibold tracking-wide text-[#1D6FE8]">
+                  {DORMA_ORAL_PROTOCOL.eyebrow[lang]}
+                </p>
+                <h3 className="mt-1.5 font-display text-xl font-semibold text-[#0B2C52] sm:text-2xl">
+                  {DORMA_ORAL_PROTOCOL.title[lang]}
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#425466]">
+                  {DORMA_ORAL_PROTOCOL.intro[lang]}
+                </p>
+
+                <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+                  {DORMA_ORAL_PROTOCOL.points.map((pt, idx) => (
+                    <div
+                      key={idx}
+                      className="rounded-xl border border-[#DCE5DF] bg-[#F7FBF8] p-4"
+                    >
+                      <p className="text-xs font-bold text-[#0B2C52]">{pt.title[lang]}</p>
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#425466]">
+                        {pt.detail[lang]}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Interactive All Skin Diseases Selector */}
+          <div className="mt-14 flex flex-col justify-between gap-6 border-b border-[#DCE7F3] pb-8 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold tracking-wide text-[#1D6FE8]">
-                {lang === 'en' ? '03. Clinical Skin Disease Guide' : '03. جلدی امراض اور تصاویر'}
+                {lang === 'en' ? '03. Complete Skin Disease Reference' : '03. تمام جلدی امراض اور علاج'}
               </p>
               <h2
                 className="mt-2 font-display text-2xl font-semibold tracking-tight text-[#0A2540] sm:text-3xl"
@@ -216,7 +369,7 @@ export function ConditionsAndRegimen({
         </div>
       </section>
 
-      {/* Section 4: 4-Step Daily Recovery Protocol with Clinical Care Photography */}
+      {/* Section 4: 4-Step Daily Recovery Protocol */}
       <section
         id="regimen"
         className="border-b border-[#DCE7F3] bg-gradient-to-br from-[#ECF9F0] via-white to-[#EAF2FD] py-14 lg:py-20"
