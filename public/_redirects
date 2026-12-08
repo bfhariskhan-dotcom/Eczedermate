@@ -1,3 +1,8 @@
+# Canonicalize non-www and HTTP to HTTPS www.psoriasisandeczemaskincare.site
+http://psoriasisandeczemaskincare.site/* https://www.psoriasisandeczemaskincare.site/:splat 301!
+https://psoriasisandeczemaskincare.site/* https://www.psoriasisandeczemaskincare.site/:splat 301!
+http://www.psoriasisandeczemaskincare.site/* https://www.psoriasisandeczemaskincare.site/:splat 301!
+
 # 301 Redirects for legacy shorthand URLs
 /ointment /products/eczedermate-skin-ointment 301
 /capsule /products/dorma-pf-herbal-capsule 301

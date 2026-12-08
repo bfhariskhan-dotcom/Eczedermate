@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://ais-pre-6wjyybguvtfnkiabbds5ft-914335055217.asia-southeast1.run.app/sitemap.xml
+Sitemap: https://www.psoriasisandeczemaskincare.site/sitemap.xml

@@ -206,8 +206,8 @@ export const PRODUCT_VIDEOS: VideoAsset[] = [
 export const CLINIC_INFO = {
   brandName: 'Eczedermate® Skin Care Store',
   tagline: {
-    en: 'Herbal Dermatology & Skin Disease Medicine Store',
-    ur: 'ہربل جلدی امراض اور سکن کیئر میڈیسن اسٹور',
+    en: 'Psoriasis & Eczema Skin Care · Herbal Dermatology Store',
+    ur: 'سورائسس اور ایگزیما سکن کیئر · ہربل میڈیسن اسٹور',
   },
   practitioner: {
     en: 'Dr. Mohammad Ajmal Khan',

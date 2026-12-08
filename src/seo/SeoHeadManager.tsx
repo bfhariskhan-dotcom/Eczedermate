@@ -8,7 +8,12 @@ import {
   PRODUCTS_CATALOG,
 } from '../data/content';
 import { BLOG_POSTS } from '../data/seoContent';
-import { AppRoute, getRoutePath, ROUTE_PATHS } from './routes';
+import {
+  AppRoute,
+  getRoutePath,
+  ROUTE_PATHS,
+  SITE_CANONICAL_ORIGIN,
+} from './routes';
 import { trackPageView, trackProductView } from './analytics';
 
 interface SeoHeadManagerProps {
@@ -31,11 +36,17 @@ function upsertMetaTag(
   el.setAttribute('content', content);
 }
 
-function upsertCanonical(href: string): void {
-  let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+function upsertLinkRel(rel: string, href: string, hreflang?: string): void {
+  const selector = hreflang
+    ? `link[rel="${rel}"][hreflang="${hreflang}"]`
+    : `link[rel="${rel}"]`;
+  let link = document.querySelector<HTMLLinkElement>(selector);
   if (!link) {
     link = document.createElement('link');
-    link.setAttribute('rel', 'canonical');
+    link.setAttribute('rel', rel);
+    if (hreflang) {
+      link.setAttribute('hreflang', hreflang);
+    }
     document.head.appendChild(link);
   }
   link.setAttribute('href', href);
@@ -43,16 +54,16 @@ function upsertCanonical(href: string): void {
 
 export function SeoHeadManager({ route, lang }: SeoHeadManagerProps) {
   useEffect(() => {
-    const origin = window.location.origin;
+    const origin = SITE_CANONICAL_ORIGIN;
     const cleanPath = getRoutePath(route).split('#')[0] || '/';
     const canonicalUrl = `${origin}${cleanPath}`;
     const defaultOgImage = `${origin}/og-eczedermate.jpg`;
 
     document.documentElement.lang = lang === 'ur' ? 'ur' : 'en';
 
-    let title = 'Eczedermate® Skin Care Store | Psoriasis & Eczema Herbal Cure';
+    let title = 'Psoriasis & Eczema Skin Care | Eczedermate® & Dorma-PF® Store';
     let description =
-      'Shop steroid-free Eczedermate Ointment (Rs. 2,000) & Dorma-PF Capsules (Rs. 2,500) by Dr. Ajmal Khan, Bahawalnagar. COD across Pakistan for Psoriasis & Eczema.';
+      'Official Psoriasis and Eczema Skin Care store by Dr. Mohammad Ajmal Khan. Order steroid-free Eczedermate Ointment (Rs. 2,000) & Dorma-PF Capsules (Rs. 2,500) COD.';
     let ogType = 'website';
     let robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
     let ogImage = defaultOgImage;
@@ -221,12 +232,12 @@ export function SeoHeadManager({ route, lang }: SeoHeadManagerProps) {
     if (route.page === 'home') {
       title =
         lang === 'ur'
-          ? 'ایگزیڈرمیٹ® سکن کیئر اسٹور | سورائسس اور ایگزیما کا علاج'
-          : 'Eczedermate® Skin Care Store | Psoriasis & Eczema Herbal Cure';
+          ? 'سورائسس اور ایگزیما سکن کیئر | ایگزیڈرمیٹ® و ڈورما پی ایف® اسٹور'
+          : 'Psoriasis & Eczema Skin Care | Eczedermate® & Dorma-PF® Store';
       description =
         lang === 'ur'
-          ? 'ڈاکٹر محمد اجمل خان (بہاولنگر) کی ہربل ادویات: ایگزیڈرمیٹ آئنٹمنٹ (2,000 روپے) اور ڈورما پی ایف کپسول (2,500 روپے)۔ پاکستان بھر میں کیش آن ڈیلیوری۔'
-          : 'Shop steroid-free Eczedermate Ointment (Rs. 2,000) & Dorma-PF Capsules (Rs. 2,500) by Dr. Ajmal Khan, Bahawalnagar. COD across Pakistan for Psoriasis & Eczema.';
+          ? 'ڈاکٹر محمد اجمل خان (بہاولنگر) کا آفیشل اسٹور: ایگزیڈرمیٹ آئنٹمنٹ (2,000 روپے) اور ڈورما پی ایف کپسول (2,500 روپے)۔ سورائسس و ایگزیما کا کیش آن ڈیلیوری علاج۔'
+          : 'Official Psoriasis and Eczema Skin Care store by Dr. Mohammad Ajmal Khan. Order steroid-free Eczedermate Ointment (Rs. 2,000) & Dorma-PF Capsules (Rs. 2,500) COD.';
       graphNodes.push(
         {
           '@type': 'ItemList',
@@ -375,7 +386,10 @@ export function SeoHeadManager({ route, lang }: SeoHeadManagerProps) {
     document.title = title;
     upsertMetaTag('meta[name="description"]', 'name', 'description', description);
     upsertMetaTag('meta[name="robots"]', 'name', 'robots', robots);
-    upsertCanonical(canonicalUrl);
+    upsertLinkRel('canonical', canonicalUrl);
+    upsertLinkRel('alternate', canonicalUrl, 'en-PK');
+    upsertLinkRel('alternate', canonicalUrl, 'ur-PK');
+    upsertLinkRel('alternate', canonicalUrl, 'x-default');
 
     // OpenGraph updates
     upsertMetaTag('meta[property="og:type"]', 'property', 'og:type', ogType);

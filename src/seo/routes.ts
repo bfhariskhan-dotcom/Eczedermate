@@ -1,5 +1,7 @@
 import { ProductKey } from '../data/content';
 
+export const SITE_CANONICAL_ORIGIN = 'https://www.psoriasisandeczemaskincare.site';
+
 export type AppRoute =
   | { page: 'home'; sectionId?: string }
   | { page: 'category' }

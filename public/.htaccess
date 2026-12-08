@@ -1,0 +1,30 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Force HTTPS and www.psoriasisandeczemaskincare.site (301 permanent)
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} !^www\.psoriasisandeczemaskincare\.site$ [NC]
+  RewriteCond %{HTTP_HOST} psoriasisandeczemaskincare\.site$ [NC]
+  RewriteRule ^(.*)$ https://www.psoriasisandeczemaskincare.site/$1 [L,R=301]
+
+  # Legacy shorthand redirects
+  RewriteRule ^ointment/?$ /products/eczedermate-skin-ointment [R=301,L]
+  RewriteRule ^capsule/?$ /products/dorma-pf-herbal-capsule [R=301,L]
+  RewriteRule ^dorma-pf/?$ /products/dorma-pf-herbal-capsule [R=301,L]
+  RewriteRule ^clinic/?$ /bahawalnagar-skin-clinic [R=301,L]
+  RewriteRule ^about/?$ /about-dr-ajmal-khan [R=301,L]
+
+  # Serve existing static files, pre-built route HTML, or SPA fallback
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+  RewriteRule ^ /index.html [L]
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 6 months"
+  ExpiresByType image/png "access plus 6 months"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+</IfModule>
