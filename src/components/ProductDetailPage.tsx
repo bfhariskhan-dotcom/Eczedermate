@@ -25,6 +25,8 @@ import {
   PRODUCTS_CATALOG,
   PSORIASIS_FIVE_TYPES,
 } from '../data/content';
+import { AppRoute, ROUTE_PATHS } from '../seo/routes';
+import { Breadcrumbs } from './Breadcrumbs';
 import { ResilientImage } from './ResilientImage';
 
 interface ProductDetailPageProps {
@@ -78,29 +80,41 @@ export function ProductDetailPage({
       className="min-h-screen bg-gradient-to-b from-[#F4FAF6] via-white to-[#F2F7FD]"
       dir={isUrdu ? 'rtl' : 'ltr'}
     >
-      {/* Top Breadcrumb + Language Bar */}
-      <div className="border-b border-[#DCE7F3] bg-white">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={() => onBackHome('products')}
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[#DCE5DF] bg-white px-3.5 py-2 text-xs font-semibold text-[#0B2C52] transition-colors hover:bg-[#F5F8F6] whitespace-nowrap"
-            >
-              {isUrdu ? (
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              ) : (
-                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              )}
-              <span>{lang === 'en' ? 'Back to Store' : 'واپس ہوم پیج'}</span>
-            </button>
+      {/* Semantic Breadcrumb Navigation + Language Bar */}
+      <Breadcrumbs
+        lang={lang}
+        items={[
+          {
+            label: lang === 'en' ? 'Herbal Skin Medicines' : 'ہربل جلدی ادویات',
+            route: { page: 'category' },
+          },
+          { label: product.name[lang] },
+        ]}
+        onNavigate={(r: AppRoute) => {
+          if (r.page === 'home') onBackHome(r.sectionId);
+          else if (r.page === 'product') onSelectProductPage(r.productKey);
+          else if (r.page === 'category') onBackHome('products');
+          else onBackHome();
+        }}
+      />
 
-            <div className="hidden items-center gap-2 text-xs text-[#4A5D70] sm:flex">
-              <span>{lang === 'en' ? 'Skin Care Medicines' : 'جلدی ادویات'}</span>
-              <span aria-hidden="true">/</span>
-              <span className="font-semibold text-[#0B2C52]">{product.name[lang]}</span>
-            </div>
-          </div>
+      <div className="border-b border-[#DCE7F3] bg-white">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              onBackHome('products');
+            }}
+            className="inline-flex min-h-[38px] items-center gap-2 rounded-lg border border-[#DCE5DF] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0B2C52] transition-colors hover:bg-[#F5F8F6] whitespace-nowrap"
+          >
+            {isUrdu ? (
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            )}
+            <span>{lang === 'en' ? 'Back to Store' : 'واپس ہوم پیج'}</span>
+          </a>
 
           <div
             role="group"
@@ -139,19 +153,23 @@ export function ProductDetailPage({
           {(Object.keys(PRODUCTS_CATALOG) as ProductKey[]).map((key) => {
             const p = PRODUCTS_CATALOG[key];
             const isActive = key === productKey;
+            const href = key === 'ointment' ? ROUTE_PATHS.ointment : ROUTE_PATHS.capsule;
             return (
-              <button
+              <a
                 key={key}
-                type="button"
-                onClick={() => onSelectProductPage(key)}
-                className={`min-h-[38px] rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+                href={href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onSelectProductPage(key);
+                }}
+                className={`inline-flex min-h-[38px] items-center rounded-lg px-4 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                   isActive
                     ? 'bg-gradient-to-r from-[#0B2C52] to-[#1D6FE8] text-white shadow-xs'
                     : 'border border-[#DCE5DF] bg-white text-[#4A5D70] hover:text-[#0B2C52]'
                 }`}
               >
                 {p.name[lang]} · {p.priceLabel[lang]}
-              </button>
+              </a>
             );
           })}
         </div>
@@ -210,6 +228,8 @@ export function ProductDetailPage({
                   <ResilientImage
                     src={currentPhoto.src}
                     alt={currentPhoto.alt}
+                    title={`${product.name[lang]} — ${currentPhoto.label[lang]}`}
+                    priority
                     className={`h-full w-full ${
                       isRealPackagingSlide ? 'object-contain p-3' : 'object-cover'
                     }`}

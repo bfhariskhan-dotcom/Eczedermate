@@ -1,0 +1,9 @@
+# 301 Redirects for legacy shorthand URLs
+/ointment /products/eczedermate-skin-ointment 301
+/capsule /products/dorma-pf-herbal-capsule 301
+/dorma-pf /products/dorma-pf-herbal-capsule 301
+/clinic /bahawalnagar-skin-clinic 301
+/about /about-dr-ajmal-khan 301
+
+# SPA clean URL fallback
+/* /index.html 200

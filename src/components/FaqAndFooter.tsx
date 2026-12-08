@@ -8,22 +8,21 @@ import {
   Language,
   ProductKey,
   PRODUCTS_CATALOG,
-  UI_COPY,
 } from '../data/content';
+import { trackConversionEvent } from '../seo/analytics';
+import { AppRoute, ROUTE_PATHS } from '../seo/routes';
 import { ResilientImage } from './ResilientImage';
 
 interface FaqAndFooterProps {
   lang: Language;
   showFaq?: boolean;
-  onNavigateHome: (sectionId?: string) => void;
-  onOpenProductPage: (product: ProductKey) => void;
+  onNavigateRoute: (route: AppRoute) => void;
 }
 
 export function FaqAndFooter({
   lang,
   showFaq = true,
-  onNavigateHome,
-  onOpenProductPage,
+  onNavigateRoute,
 }: FaqAndFooterProps) {
   const [openId, setOpenId] = useState<string | null>(FAQ_ITEMS[0].id);
   const isUrdu = lang === 'ur';
@@ -83,7 +82,7 @@ export function FaqAndFooter({
         </section>
       )}
 
-      {/* Pure White Footer for Eczedermate Skin Care Store */}
+      {/* Pure White Footer for Eczedermate Skin Care Store with Crawlable SEO Internal Links */}
       <footer
         className="relative bg-white text-[#0A2540]"
         dir={isUrdu ? 'rtl' : 'ltr'}
@@ -94,15 +93,23 @@ export function FaqAndFooter({
         />
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 border-b border-[#E3EBE6] pb-10 md:grid-cols-12">
-            <div className="md:col-span-5">
+            <div className="md:col-span-4">
               <div className="flex items-center gap-4">
-                <div className="h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-[#E3EBE6] bg-white p-1">
+                <a
+                  href={ROUTE_PATHS.home}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigateRoute({ page: 'home', sectionId: 'top' });
+                  }}
+                  className="h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-[#E3EBE6] bg-white p-1"
+                >
                   <ResilientImage
                     src={logoImg}
                     alt="Eczedermate Skin Care Official Logo"
+                    title="Eczedermate® Skin Care Store"
                     className="h-full w-full object-contain"
                   />
-                </div>
+                </a>
                 <div>
                   <p className="font-display text-xl font-bold tracking-tight text-[#0B2C52]">
                     {CLINIC_INFO.brandName}
@@ -117,44 +124,121 @@ export function FaqAndFooter({
               </p>
             </div>
 
-            <div className="md:col-span-3">
+            <div className="md:col-span-2">
               <p className="text-xs font-semibold text-[#4A5D70]">
                 {lang === 'en' ? 'Herbal Medicines' : 'جلدی ادویات'}
               </p>
               <ul className="mt-3 space-y-2 text-sm">
-                {(Object.keys(PRODUCTS_CATALOG) as ProductKey[]).map((key) => (
-                  <li key={key}>
-                    <button
-                      type="button"
-                      onClick={() => onOpenProductPage(key)}
-                      className="text-start text-[#0B2C52] hover:text-[#2F6F1A] hover:underline"
-                    >
-                      {PRODUCTS_CATALOG[key].name[lang]} ({PRODUCTS_CATALOG[key].priceLabel[lang]})
-                    </button>
-                  </li>
-                ))}
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => onNavigateHome('conditions')}
-                    className="text-start text-[#0B2C52] hover:text-[#2F6F1A] hover:underline"
+                  <a
+                    href={ROUTE_PATHS.category}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigateRoute({ page: 'category' });
+                    }}
+                    className="text-[#0B2C52] hover:text-[#2F6F1A] hover:underline"
                   >
-                    {UI_COPY.nav.conditions[lang]}
-                  </button>
+                    {lang === 'en' ? 'All Skin Medicines' : 'تمام ادویات'}
+                  </a>
                 </li>
+                {(Object.keys(PRODUCTS_CATALOG) as ProductKey[]).map((key) => {
+                  const href =
+                    key === 'ointment' ? ROUTE_PATHS.ointment : ROUTE_PATHS.capsule;
+                  return (
+                    <li key={key}>
+                      <a
+                        href={href}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onNavigateRoute({ page: 'product', productKey: key });
+                        }}
+                        className="text-[#0B2C52] hover:text-[#2F6F1A] hover:underline"
+                      >
+                        {PRODUCTS_CATALOG[key].name[lang]}
+                      </a>
+                    </li>
+                  );
+                })}
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => onNavigateHome('order')}
-                    className="text-start text-[#0B2C52] hover:text-[#2F6F1A] hover:underline"
+                  <a
+                    href="/#order"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigateRoute({ page: 'home', sectionId: 'order' });
+                    }}
+                    className="text-[#0B2C52] hover:text-[#2F6F1A] hover:underline"
                   >
-                    {UI_COPY.nav.order[lang]}
-                  </button>
+                    {lang === 'en' ? 'Order COD Form' : 'آن لائن آرڈر'}
+                  </a>
                 </li>
               </ul>
             </div>
 
-            <div className="md:col-span-4">
+            <div className="md:col-span-3">
+              <p className="text-xs font-semibold text-[#4A5D70]">
+                {lang === 'en' ? 'Clinical Guides & Clinic' : 'کلینک اور علاج گائیڈز'}
+              </p>
+              <ul className="mt-3 space-y-2 text-sm">
+                <li>
+                  <a
+                    href={ROUTE_PATHS.conditions}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigateRoute({ page: 'conditions' });
+                    }}
+                    className="text-[#0B2C52] hover:text-[#2F6F1A] hover:underline"
+                  >
+                    {lang === 'en'
+                      ? 'Psoriasis & Eczema (5+5 Types)'
+                      : 'سورائسس اور ایگزیما کی اقسام'}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={ROUTE_PATHS.blog}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigateRoute({ page: 'blog' });
+                    }}
+                    className="text-[#0B2C52] hover:text-[#2F6F1A] hover:underline"
+                  >
+                    {lang === 'en'
+                      ? 'Herbal Dermatology Blog'
+                      : 'ہربل جلدی امراض بلاگ'}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={ROUTE_PATHS.about}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigateRoute({ page: 'about' });
+                    }}
+                    className="text-[#0B2C52] hover:text-[#2F6F1A] hover:underline"
+                  >
+                    {lang === 'en'
+                      ? 'About Dr. Ajmal Khan'
+                      : 'ڈاکٹر اجمل خان کا تعارف'}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={ROUTE_PATHS.location}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigateRoute({ page: 'location' });
+                    }}
+                    className="text-[#0B2C52] hover:text-[#2F6F1A] hover:underline"
+                  >
+                    {lang === 'en'
+                      ? 'Bahawalnagar Clinic & COD'
+                      : 'بہاولنگر کلینک اور ڈلیوری'}
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div className="md:col-span-3">
               <p className="text-xs font-semibold text-[#4A5D70]">
                 {lang === 'en' ? 'Clinic Contact & Consultation' : 'کلینک رابطہ و مشورہ'}
               </p>
@@ -170,6 +254,7 @@ export function FaqAndFooter({
                     target="_blank"
                     rel="noopener noreferrer"
                     dir="ltr"
+                    onClick={() => trackConversionEvent('whatsapp_inquiry', 'Footer-0334')}
                     className="font-semibold text-[#2F6F1A] hover:underline"
                   >
                     {CLINIC_INFO.whatsappPrimaryDisplay}
@@ -182,6 +267,7 @@ export function FaqAndFooter({
                   <a
                     href={CLINIC_INFO.callTelHref}
                     dir="ltr"
+                    onClick={() => trackConversionEvent('phone_call_click', 'Footer-0312')}
                     className="font-semibold text-[#0B2C52] hover:underline"
                   >
                     {CLINIC_INFO.callSecondaryDisplay}

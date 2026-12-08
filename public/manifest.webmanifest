@@ -1,0 +1,16 @@
+{
+  "name": "Eczedermate® Skin Care Store",
+  "short_name": "Eczedermate",
+  "description": "Steroid-free Eczedermate Skin Ointment (Rs. 2,000) & Dorma-PF Herbal Capsules (Rs. 2,500) by Dr. Mohammad Ajmal Khan, Bahawalnagar.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#2F6F1A",
+  "icons": [
+    {
+      "src": "/favicon.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}

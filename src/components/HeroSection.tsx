@@ -15,6 +15,8 @@ import {
   ProductKey,
   UI_COPY,
 } from '../data/content';
+import { trackConversionEvent } from '../seo/analytics';
+import { ROUTE_PATHS } from '../seo/routes';
 import { ResilientImage } from './ResilientImage';
 
 interface HeroSectionProps {
@@ -44,6 +46,10 @@ export function HeroSection({
   const isHerbalRealPhoto =
     currentBanner.id === 'banner-ointment' ||
     currentBanner.id === 'banner-capsule';
+  const targetHref =
+    currentBanner.targetProduct === 'ointment'
+      ? ROUTE_PATHS.ointment
+      : ROUTE_PATHS.capsule;
 
   const handlePrev = () => {
     setSlideIndex((prev) => (prev - 1 + HERO_BANNERS.length) % HERO_BANNERS.length);
@@ -144,23 +150,30 @@ export function HeroSection({
                     href={buildWhatsAppLink(currentBanner.whatsappPrefill)}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackConversionEvent('whatsapp_inquiry', `Hero-${currentBanner.id}`)
+                    }
                     className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#2F6F1A] to-[#23934B] px-5 py-3 text-sm font-semibold text-white transition-opacity duration-150 hover:opacity-95 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2C52]"
                   >
                     <MessageCircle className="h-4 w-4" aria-hidden="true" />
                     <span>{UI_COPY.hero.primaryCta[lang]}</span>
                   </a>
 
-                  <button
-                    type="button"
-                    onClick={() => onOpenProductPage(currentBanner.targetProduct)}
+                  <a
+                    href={targetHref}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onOpenProductPage(currentBanner.targetProduct);
+                    }}
                     className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#0B2C52] to-[#1D6FE8] px-5 py-3 text-sm font-semibold text-white transition-opacity duration-150 hover:opacity-95 whitespace-nowrap shrink-0"
                   >
                     <span>{UI_COPY.hero.secondaryPage[lang]}</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </button>
+                  </a>
 
                   <a
                     href={CLINIC_INFO.callTelHref}
+                    onClick={() => trackConversionEvent('phone_call_click', 'Hero-Call')}
                     className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg border border-[#C7DCF2] bg-white px-5 py-3 text-sm font-semibold text-[#0B2C52] transition-colors duration-150 hover:bg-[#EFF6FD] tabular-nums whitespace-nowrap shrink-0"
                   >
                     <PhoneCall className="h-4 w-4 text-[#1D6FE8]" aria-hidden="true" />
@@ -175,6 +188,8 @@ export function HeroSection({
                   <ResilientImage
                     src={currentBanner.imagePath}
                     alt={currentBanner.imageAlt}
+                    title={currentBanner.title[lang]}
+                    priority
                     className={`h-full w-full lg:h-full ${
                       isHerbalRealPhoto ? 'object-contain p-3' : 'object-cover'
                     }`}

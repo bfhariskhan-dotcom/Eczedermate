@@ -21,6 +21,7 @@ import {
   SKIN_CONDITIONS,
   UI_COPY,
 } from '../data/content';
+import { trackConversionEvent } from '../seo/analytics';
 import { ResilientImage } from './ResilientImage';
 
 interface OrderAndContactSectionProps {
@@ -157,6 +158,7 @@ export function OrderAndContactSection({
     )}&body=${encodeURIComponent(summaryText)}`;
 
     setOrderSubmitted({ refCode, whatsappUrl, mailtoUrl, summaryText });
+    trackConversionEvent('cod_order_submitted', refCode, grandTotal);
 
     const anchor = document.createElement('a');
     anchor.href = whatsappUrl;
@@ -285,6 +287,7 @@ export function OrderAndContactSection({
                 href={`https://wa.me/${CLINIC_INFO.whatsappPrimaryRaw}`}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackConversionEvent('whatsapp_inquiry', 'ClinicCard-0334')}
                 className="flex min-h-[54px] items-center justify-between gap-3 rounded-xl border border-[#2F6F1A]/35 bg-[#F5F8F6] px-4 py-3 transition-colors duration-150 hover:bg-[#EAF2EC]"
               >
                 <div className="flex items-center gap-3">
@@ -331,6 +334,7 @@ export function OrderAndContactSection({
                 <div className="mt-3 flex flex-wrap gap-2">
                   <a
                     href={CLINIC_INFO.callTelHref}
+                    onClick={() => trackConversionEvent('phone_call_click', 'ClinicCard-0312')}
                     className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-[#0B2C52] to-[#1D6FE8] px-3 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-95 whitespace-nowrap"
                   >
                     <PhoneCall className="h-3.5 w-3.5" aria-hidden="true" />
@@ -340,6 +344,7 @@ export function OrderAndContactSection({
                     href={`https://wa.me/${CLINIC_INFO.callSecondaryRaw}`}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackConversionEvent('whatsapp_inquiry', 'ClinicCard-0312')}
                     className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-lg border border-[#DCE5DF] bg-white px-3 py-2 text-xs font-semibold text-[#0B2C52] transition-colors hover:bg-[#F5F8F6] whitespace-nowrap"
                   >
                     <MessageCircle className="h-3.5 w-3.5 text-[#2F6F1A]" aria-hidden="true" />

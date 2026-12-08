@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { BlogPages } from './components/BlogPages';
+import { CategoryPage } from './components/CategoryPage';
 import { ConditionsAndRegimen } from './components/ConditionsAndRegimen';
 import { CursorGlow } from './components/CursorGlow';
 import { FaqAndFooter } from './components/FaqAndFooter';
@@ -8,21 +10,25 @@ import { Navbar } from './components/Navbar';
 import { OrderAndContactSection } from './components/OrderAndContactSection';
 import { ProductDetailPage } from './components/ProductDetailPage';
 import { ProductsSection } from './components/ProductsSection';
+import {
+  AboutClinicPage,
+  BahawalnagarClinicPage,
+  NotFoundPage,
+} from './components/SecondarySeoPages';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { VideoShowcaseSection } from './components/VideoShowcaseSection';
 import { Language, ProductKey } from './data/content';
+import { BLOG_POSTS } from './data/seoContent';
+import { initGoogleServices } from './seo/analytics';
+import { AppRoute, getRoutePath, parseCurrentRoute } from './seo/routes';
+import { SeoHeadManager } from './seo/SeoHeadManager';
 
-function parseProductFromHash(): ProductKey | null {
-  const hash = window.location.hash;
-  if (hash === '#product/ointment') return 'ointment';
-  if (hash === '#product/capsule') return 'capsule';
-  return null;
-}
+const VALID_BLOG_SLUGS = BLOG_POSTS.map((p) => p.slug);
 
 export default function App() {
   const [lang, setLang] = useState<Language>('en');
-  const [activeProductPage, setActiveProductPage] = useState<ProductKey | null>(() =>
-    parseProductFromHash()
+  const [route, setRoute] = useState<AppRoute>(() =>
+    parseCurrentRoute(VALID_BLOG_SLUGS)
   );
   const [selectedProduct, setSelectedProduct] = useState<ProductKey>('ointment');
   const [selectedConditionId, setSelectedConditionId] = useState<string>('psoriasis');
@@ -30,11 +36,19 @@ export default function App() {
   const [ointmentQuantity, setOintmentQuantity] = useState<number>(1);
 
   useEffect(() => {
-    const onHashChange = () => {
-      setActiveProductPage(parseProductFromHash());
+    initGoogleServices();
+  }, []);
+
+  useEffect(() => {
+    const syncRoute = () => {
+      setRoute(parseCurrentRoute(VALID_BLOG_SLUGS));
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('popstate', syncRoute);
+    window.addEventListener('hashchange', syncRoute);
+    return () => {
+      window.removeEventListener('popstate', syncRoute);
+      window.removeEventListener('hashchange', syncRoute);
+    };
   }, []);
 
   const scrollToSection = (sectionId?: string) => {
@@ -50,17 +64,24 @@ export default function App() {
     }, 60);
   };
 
-  const handleNavigateHome = (sectionId?: string) => {
-    if (activeProductPage !== null) {
-      setActiveProductPage(null);
-      window.history.replaceState(null, '', sectionId ? `#${sectionId}` : '#top');
+  const navigateRoute = (nextRoute: AppRoute) => {
+    const targetUrl = getRoutePath(nextRoute);
+    window.history.pushState(null, '', targetUrl);
+    setRoute(nextRoute);
+
+    if (nextRoute.page === 'home') {
+      scrollToSection(nextRoute.sectionId);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-    scrollToSection(sectionId);
+  };
+
+  const handleNavigateHome = (sectionId?: string) => {
+    navigateRoute({ page: 'home', sectionId });
   };
 
   const handleOpenProductPage = (product: ProductKey) => {
-    setActiveProductPage(product);
-    window.location.hash = `product/${product}`;
+    navigateRoute({ page: 'product', productKey: product });
   };
 
   const handleOrderFromProductPage = (product: ProductKey, quantity: number) => {
@@ -70,35 +91,99 @@ export default function App() {
     } else if (product === 'capsule') {
       setIncludeCapsules(true);
     }
-    setActiveProductPage(null);
-    window.history.replaceState(null, '', '#order');
-    scrollToSection('order');
+    navigateRoute({ page: 'home', sectionId: 'order' });
   };
 
   const handleOrderForCondition = (conditionId: string, recommendBoth: boolean) => {
     setSelectedProduct('ointment');
     setSelectedConditionId(conditionId);
     setIncludeCapsules(recommendBoth);
-    scrollToSection('order');
+    navigateRoute({ page: 'home', sectionId: 'order' });
   };
 
   return (
     <div className="relative min-h-screen bg-white text-[#0A2540]">
+      <SeoHeadManager route={route} lang={lang} />
       <CursorGlow />
-      <Navbar lang={lang} onNavigateHome={handleNavigateHome} />
+      <Navbar lang={lang} onNavigateRoute={navigateRoute} />
 
-      {activeProductPage ? (
+      {route.page === 'product' && (
         <main>
           <ProductDetailPage
             lang={lang}
-            productKey={activeProductPage}
+            productKey={route.productKey}
             onChangeLang={setLang}
             onBackHome={handleNavigateHome}
             onSelectProductPage={handleOpenProductPage}
             onOrderProduct={handleOrderFromProductPage}
           />
         </main>
-      ) : (
+      )}
+
+      {route.page === 'category' && (
+        <main>
+          <CategoryPage
+            lang={lang}
+            onChangeLang={setLang}
+            onNavigate={navigateRoute}
+          />
+        </main>
+      )}
+
+      {route.page === 'conditions' && (
+        <main>
+          <ConditionsAndRegimen
+            lang={lang}
+            standalonePage
+            onChangeLang={setLang}
+            onNavigateRoute={navigateRoute}
+            onOrderForCondition={handleOrderForCondition}
+          />
+        </main>
+      )}
+
+      {(route.page === 'blog' || route.page === 'blog-post') && (
+        <main>
+          <BlogPages
+            lang={lang}
+            activeSlug={route.page === 'blog-post' ? route.slug : undefined}
+            onChangeLang={setLang}
+            onNavigate={navigateRoute}
+          />
+        </main>
+      )}
+
+      {route.page === 'about' && (
+        <main>
+          <AboutClinicPage
+            lang={lang}
+            onChangeLang={setLang}
+            onNavigate={navigateRoute}
+          />
+        </main>
+      )}
+
+      {route.page === 'location' && (
+        <main>
+          <BahawalnagarClinicPage
+            lang={lang}
+            onChangeLang={setLang}
+            onNavigate={navigateRoute}
+          />
+        </main>
+      )}
+
+      {route.page === 'not-found' && (
+        <main>
+          <NotFoundPage
+            lang={lang}
+            attemptedPath={route.attemptedPath}
+            onNavigate={navigateRoute}
+          />
+        </main>
+      )}
+
+      {route.page === 'home' && (
         <main>
           <HeroSection
             lang={lang}
@@ -134,9 +219,8 @@ export default function App() {
 
       <FaqAndFooter
         lang={lang}
-        showFaq={activeProductPage === null}
-        onNavigateHome={handleNavigateHome}
-        onOpenProductPage={handleOpenProductPage}
+        showFaq={route.page === 'home' || route.page === 'conditions'}
+        onNavigateRoute={navigateRoute}
       />
 
       <FloatingWhatsAppButton />

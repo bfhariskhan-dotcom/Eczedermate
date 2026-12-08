@@ -13,11 +13,16 @@ import {
   SkinConditionItem,
   UI_COPY,
 } from '../data/content';
+import { AppRoute } from '../seo/routes';
+import { Breadcrumbs } from './Breadcrumbs';
 import { ResilientImage } from './ResilientImage';
 
 interface ConditionsAndRegimenProps {
   lang: Language;
   onOrderForCondition: (conditionId: string, includeCapsules: boolean) => void;
+  standalonePage?: boolean;
+  onChangeLang?: (lang: Language) => void;
+  onNavigateRoute?: (route: AppRoute) => void;
 }
 
 type CategoryFilter = 'all' | 'chronic' | 'infectious' | 'allergic';
@@ -25,6 +30,9 @@ type CategoryFilter = 'all' | 'chronic' | 'infectious' | 'allergic';
 export function ConditionsAndRegimen({
   lang,
   onOrderForCondition,
+  standalonePage = false,
+  onChangeLang,
+  onNavigateRoute,
 }: ConditionsAndRegimenProps) {
   const [filter, setFilter] = useState<CategoryFilter>('all');
   const [selectedConditionId, setSelectedConditionId] = useState<string>('psoriasis');
@@ -40,6 +48,73 @@ export function ConditionsAndRegimen({
 
   return (
     <>
+      {standalonePage && onNavigateRoute && (
+        <>
+          <Breadcrumbs
+            lang={lang}
+            items={[
+              {
+                label:
+                  lang === 'en'
+                    ? 'Psoriasis & Eczema Guide'
+                    : 'سورائسس اور ایگزیما گائیڈ',
+              },
+            ]}
+            onNavigate={onNavigateRoute}
+          />
+          <div
+            className="border-b border-[#DCE7F3] bg-gradient-to-br from-[#EDF9F1] via-white to-[#EAF2FD] py-10"
+            dir={isUrdu ? 'rtl' : 'ltr'}
+          >
+            <div className="mx-auto flex max-w-6xl flex-wrap items-start justify-between gap-4 px-4 sm:px-6 lg:px-8">
+              <div className="max-w-3xl">
+                <p className="text-xs font-semibold tracking-wide text-[#1D6FE8]">
+                  {lang === 'en'
+                    ? 'Clinical Herbal Dermatology Reference'
+                    : 'کلینیکل ہربل جلدی امراض گائیڈ'}
+                </p>
+                <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight text-[#0A2540] sm:text-4xl">
+                  {lang === 'en'
+                    ? 'All 5 Types of Psoriasis & 5 Types of Eczema Treatment'
+                    : 'سورائسس کی 5 اقسام اور ایگزیما کی 5 اقسام کا مکمل علاج'}
+                </h1>
+              </div>
+
+              {onChangeLang && (
+                <div
+                  role="group"
+                  aria-label="Language Selector"
+                  className="inline-flex items-center rounded-lg border border-[#DCE5DF] bg-white p-1"
+                >
+                  <button
+                    type="button"
+                    onClick={() => onChangeLang('en')}
+                    className={`min-h-[34px] rounded-md px-3 py-1 text-xs font-semibold ${
+                      lang === 'en'
+                        ? 'bg-gradient-to-r from-[#0B2C52] to-[#1D6FE8] text-white'
+                        : 'text-[#4A5D70]'
+                    }`}
+                  >
+                    English
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onChangeLang('ur')}
+                    className={`min-h-[34px] rounded-md px-3 py-1 text-xs font-semibold ${
+                      lang === 'ur'
+                        ? 'bg-gradient-to-r from-[#0B2C52] to-[#1D6FE8] text-white'
+                        : 'text-[#4A5D70]'
+                    }`}
+                  >
+                    اردو
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        </>
+      )}
+
       {/* Section 3: Dedicated Separate Psoriasis (5 Types) + Eczema (5 Types) + Oral Dorma-PF Guide + All Diseases */}
       <section
         id="conditions"
